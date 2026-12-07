@@ -1,0 +1,133 @@
+{
+  "updatedAt": "2026-12-07T14:51:43.799Z",
+  "config": {
+    "brandName": "MAACHAMUNDCREATION",
+    "topBanner": "Buy Any 2 Kurtis & Get FREE Delivery • Prepaid UPI Only",
+    "rackEyebrow": "Curated Ethnic Wardrobe",
+    "rackHeading": "Ladies Kurtis & Tops Rack",
+    "marqueeText": "LADIES KURTIS & TOPS • BUY ANY 2 & GET FREE DELIVERY • PREPAID UPI ONLY • MAACHAMUNDCREATION",
+    "whatsappNumber": "919999999999",
+    "upiId": "maachamundcreation@upi",
+    "supportEmail": "maachamundcreation@gmail.com",
+    "singleItemShipping": 60,
+    "freeShippingMinItems": 2,
+    "deliveryDays": "4–7 Business Days",
+    "aboutText": "Maachamundcreation is dedicated to bringing comfortable, graceful, and thoughtfully detailed Indian ethnic wear directly to your wardrobe. From breathable Mul Chanderi festive sets to everyday Bamboo Cotton and pure cotton kurtis, every piece is handpicked for fabric softness, clean embroidery, and flattering fits across sizes S to XXL."
+  },
+  "products": [
+    {
+      "id": "charvi-wine-set",
+      "name": "Charvi 3-Piece Mul Chanderi Kurti Set",
+      "category": "kurtis",
+      "price": 899,
+      "mrp": 1399,
+      "stock": 15,
+      "image": "silk_wine.jpg",
+      "fabric": "Premium Mul Chanderi",
+      "setIncludes": "Embroidered Kurti + Palazzo Pant + Sheer Buti Dupatta",
+      "sizes": [
+        "S (36)",
+        "M (38)",
+        "L (40)",
+        "XL (42)",
+        "XXL (44)"
+      ],
+      "colors": [
+        "Wine (Shown)",
+        "Red",
+        "Yellow",
+        "Maroon",
+        "Blue",
+        "Olive"
+      ],
+      "description": "Rich wine Mul Chanderi straight kurti adorned with a U-shaped zari & thread neckline placket, embroidered cuffs, and vertical floral vine work along the hem. Paired with matching wide-leg palazzo pants and a gold-buti sheer dupatta."
+    },
+    {
+      "id": "panihari-teal-set",
+      "name": "Panihari 2-Piece Cotton Kurti & Palazzo Set",
+      "category": "kurtis",
+      "price": 749,
+      "mrp": 1199,
+      "stock": 12,
+      "image": "co-ord_navy.jpg",
+      "fabric": "Pure Breathable Cotton",
+      "setIncludes": "Embroidered Straight Kurti + Matching Wide Palazzo",
+      "sizes": [
+        "S (36)",
+        "M (38)",
+        "L (40)",
+        "XL (42)",
+        "XXL (44)"
+      ],
+      "colors": [
+        "Deep Teal Blue"
+      ],
+      "description": "Comfortable all-day deep teal cotton kurti featuring an intricate Rajasthani Panihari chest motif and delicate coral-pink scattered micro-butis. Paired with matching straight wide-leg palazzo pants."
+    },
+    {
+      "id": "purvi-purple-set",
+      "name": "Purvi Purple 3-Piece Bamboo Cotton Set",
+      "category": "kurtis",
+      "price": 949,
+      "mrp": 1499,
+      "stock": 10,
+      "image": "bamboo_cotton_purple.jpg",
+      "fabric": "Soft Bamboo Cotton (With Pocket)",
+      "setIncludes": "Yoke Embroidered Kurti (With Pocket) + Straight Pant + Printed Dupatta",
+      "sizes": [
+        "M (38)",
+        "L (40)",
+        "XL (42)",
+        "XXL (44)"
+      ],
+      "colors": [
+        "Plum Purple"
+      ],
+      "description": "Elegant plum purple Bamboo Cotton 3-piece suit featuring a framed ivory-and-gold floral yoke embroidery, functional side pocket, matching narrow straight pants, and an ethnic block-printed dupatta."
+    },
+    {
+      "id": "purvi-rust-set",
+      "name": "Purvi Rust 3-Piece Bamboo Cotton Set",
+      "category": "kurtis",
+      "price": 949,
+      "mrp": 1499,
+      "stock": 10,
+      "image": "bamboo_cotton_rust.jpg",
+      "fabric": "Soft Bamboo Cotton",
+      "setIncludes": "Lotus Yoke Kurti + Straight Pant + Ikat Printed Dupatta",
+      "sizes": [
+        "M (38)",
+        "L (40)",
+        "XL (42)",
+        "XXL (44)"
+      ],
+      "colors": [
+        "Warm Rust Terracotta"
+      ],
+      "description": "Warm terracotta rust Bamboo Cotton 3-piece kurti set detailed with an ornate ivory-gold lotus motif on the scoop-neck yoke, tailored straight pants, and a bold geometric ikat-inspired printed dupatta."
+    },
+    {
+      "id": "printed-short-kurti-736",
+      "name": "Printed short kurti",
+      "shortName": "Printed short kurti",
+      "category": "kurtis",
+      "price": 236,
+      "mrp": 599,
+      "stock": 10,
+      "image": "images/printed-short-kurti-736-mxde232z.jpg",
+      "fabric": "Pure cotton",
+      "setIncludes": "Only kurti",
+      "sizes": [
+        "S (36)",
+        "M (38)",
+        "L (40)",
+        "XL (42)",
+        "XXL (44)"
+      ],
+      "colors": [
+        "As Shown"
+      ],
+      "description": ""
+    }
+  ]
+}
