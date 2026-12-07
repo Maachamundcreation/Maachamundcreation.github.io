@@ -412,11 +412,18 @@
     function toB64(str) { return btoa(unescape(encodeURIComponent(str))); }
     function fromB64(b64) { return decodeURIComponent(escape(atob(b64.replace(/\s/g, "")))); }
 
+    async function ghError(res, kind) {
+      let msg = "";
+      try { msg = (await res.json()).message || ""; } catch (e) {}
+      const err = new Error(kind + " " + res.status + (msg ? " - " + msg : ""));
+      err.status = res.status;
+      return err;
+    }
+
     async function ghGetFile(path) {
       const res = await fetch(ghUrl(path) + "?ref=" + GH_BRANCH + "&t=" + Date.now(), { headers: ghHeaders(), cache: "no-store" });
       if (res.status === 404) return null;
-      if (res.status === 401 || res.status === 403) throw new Error("TOKEN");
-      if (!res.ok) throw new Error("GET " + res.status);
+      if (!res.ok) throw await ghError(res, "GET");
       return res.json();
     }
     async function ghPutFile(path, contentB64, message) {
@@ -426,8 +433,7 @@
         if (existing && existing.sha) body.sha = existing.sha;
         const res = await fetch(ghUrl(path), { method: "PUT", headers: { ...ghHeaders(), "Content-Type": "application/json" }, body: JSON.stringify(body) });
         if (res.ok) return true;
-        if (res.status === 401 || res.status === 403) throw new Error("TOKEN");
-        if (res.status !== 409 && res.status !== 422) throw new Error("PUT " + res.status);
+        if (res.status !== 409 && res.status !== 422) throw await ghError(res, "PUT");
       }
       throw new Error("CONFLICT");
     }
@@ -463,8 +469,9 @@
           await ghPutFile(DATA_FILE, toB64(json), "Admin: " + lastLabel);
           showToast("✅ " + lastLabel + " — live site ma 1 minute ma dekhase");
         } catch (err) {
-          showToast(err.message === "TOKEN" ? "❌ Token galat/expire che — navo token nakho" : "❌ Save nathi thayu: " + err.message);
-          if (err.message === "TOKEN") state.tab = "connect";
+          const bad = err.status === 401 || err.status === 403 || err.status === 404;
+          showToast(bad ? "❌ Token ma Contents 'Read and write' permission nathi / token galat che (" + err.message + ")" : "❌ Save nathi thayu: " + err.message);
+          if (bad) state.tab = "connect";
           publishAgain = false;
         }
         state.savingLive = false; render();
@@ -626,13 +633,13 @@
         const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}`, { headers: ghHeaders() });
         if (!res.ok) throw new Error("bad");
         const info = await res.json();
-        if (!info.permissions || !info.permissions.push) throw new Error("noperm");
+        await ghPutFile("admin-token-check.txt", toB64("token ok " + new Date().toISOString()), "Admin token write test");
         showToast("✅ Connected! Ab badhu live site par save thase");
         state.tab = "products";
         await syncFromLiveStore(true);
       } catch (err) {
         state.token = ""; localStorage.removeItem("mcc_gh_token");
-        showToast("❌ Token barabar nathi / permission nathi");
+        showToast("❌ Token ma write permission nathi: " + err.message);
         render();
       }
     }
