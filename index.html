@@ -1,10 +1,4 @@
-import os, glob
-
-for f in glob.glob("*"):
-    if f.endswith((".html", ".txt", ".json")):
-        os.remove(f)
-
-live_html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
