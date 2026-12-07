@@ -953,10 +953,17 @@
     function openSizeModal() { document.getElementById("sizeOverlay").classList.add("open"); }
     function closeSizeModal() { document.getElementById("sizeOverlay").classList.remove("open"); }
 
+    // Home rack ma fakt te product j aave jene admin ma "Home rack" ON kari hoy
+    function rackItems() {
+      const f = PRODUCTS.filter(p => p.featured !== false);
+      return f.length ? f : PRODUCTS;
+    }
+
     function openBigModal(index) {
       if (!PRODUCTS.length) return;
       state.bigModalIndex = (index + PRODUCTS.length) % PRODUCTS.length;
-      state.activeRackIndex = state.bigModalIndex;
+      const rpos = rackItems().findIndex(x => x.id === PRODUCTS[state.bigModalIndex].id);
+      if (rpos >= 0) state.activeRackIndex = rpos;
       state.bigModalZoomed = false;
       const p = PRODUCTS[state.bigModalIndex];
       state.bigModalSize = p.sizes[1] || p.sizes[0];
@@ -1130,8 +1137,9 @@
     let rackScrollTimer = null;
 
     function selectRackItem(index) {
-      if (!PRODUCTS.length) return;
-      state.activeRackIndex = (index + PRODUCTS.length) % PRODUCTS.length;
+      const R = rackItems();
+      if (!R.length) return;
+      state.activeRackIndex = (index + R.length) % R.length;
       updateSpotlightOnly();
       requestAnimationFrame(() => {
         const activeEl = document.getElementById(`rack-slot-${state.activeRackIndex}`);
@@ -1156,17 +1164,19 @@
     }
 
     function updateSpotlightOnly() {
-      const activeProduct = PRODUCTS[state.activeRackIndex] || PRODUCTS[0];
+      const R = rackItems();
+      const activeProduct = R[state.activeRackIndex] || R[0];
       document.querySelectorAll(".hanger-slot").forEach((el, idx) => el.classList.toggle("active", idx === state.activeRackIndex));
       const spotEl = document.getElementById("spotlightContainer");
       if (spotEl && activeProduct) spotEl.innerHTML = buildSpotlightHTML(activeProduct, state.activeRackIndex);
     }
 
     function buildSpotlightHTML(activeProduct, idx) {
+      const gIdx = PRODUCTS.findIndex(x => x.id === activeProduct.id);
       const stk = Number(activeProduct.stock ?? 10);
       return `
         <div class="spotlight-bar">
-          <div class="spotlight-info" onclick="openBigModal(${idx})">
+          <div class="spotlight-info" onclick="openBigModal(${gIdx})">
             <h3>${activeProduct.name}</h3>
             <div class="spotlight-meta">${activeProduct.fabric} • ${activeProduct.sizes.map(s => s.split(' ')[0]).join(', ')}</div>
             <div class="spotlight-price">
@@ -1177,7 +1187,7 @@
           <div class="spotlight-controls">
             <button class="arrow-circle" onclick="selectRackItem(${idx - 1})" aria-label="Previous">‹</button>
             <button class="arrow-circle" onclick="selectRackItem(${idx + 1})" aria-label="Next">›</button>
-            <button class="cta-primary" onclick="openBigModal(${idx})">Zoom View</button>
+            <button class="cta-primary" onclick="openBigModal(${gIdx})">Zoom View</button>
           </div>
         </div>
       `;
@@ -1210,7 +1220,9 @@
     }
 
     function renderHome() {
-      const activeProduct = PRODUCTS[state.activeRackIndex] || PRODUCTS[0];
+      const R = rackItems();
+      if (state.activeRackIndex >= R.length) state.activeRackIndex = 0;
+      const activeProduct = R[state.activeRackIndex] || R[0];
       return `
         <section class="rack-hero">
           <div class="rack-header">
@@ -1225,8 +1237,8 @@
             <div class="rod-cap-right"></div>
 
             <div class="hangers-track" onscroll="handleRackScroll(this)">
-              ${PRODUCTS.map((p, idx) => `
-                <div id="rack-slot-${idx}" class="hanger-slot ${idx === state.activeRackIndex ? 'active' : ''}" onclick="openBigModal(${idx})">
+              ${R.map((p, idx) => `
+                <div id="rack-slot-${idx}" class="hanger-slot ${idx === state.activeRackIndex ? 'active' : ''}" onclick="openBigModal(${PRODUCTS.findIndex(x => x.id === p.id)})">
                   <div class="garment-wrap">
                     <img src="${resolveRealImageSrc(p.image)}" onerror="handleImgError(this, '${p.image}')" alt="${p.name}" />
                     ${Number(p.stock ?? 10) <= 0 ? `<span class="sold-out-ribbon">Out of Stock</span>` : ''}
@@ -1263,8 +1275,10 @@
     }
 
     function renderCollectionPage(mode) {
-      let title = mode === "kurtis" ? "Kurtis Category" : "All Collections";
+      let title = mode === "kurtis" ? "Kurtis Category" : (mode === "tops" ? "Ladies Tops" : "All Collections");
       let items = [...PRODUCTS];
+      if (mode === "kurtis") items = items.filter(p => p.category !== "tops");
+      if (mode === "tops") items = items.filter(p => p.category === "tops");
       if (state.sizeFilter !== "ALL") items = items.filter(p => p.sizes.some(s => s.startsWith(state.sizeFilter)));
       if (state.sortBy === "low") items.sort((a, b) => a.price - b.price);
       if (state.sortBy === "high") items.sort((a, b) => b.price - a.price);
@@ -1581,7 +1595,7 @@
         case "home": root.innerHTML = renderHome(); break;
         case "collections": root.innerHTML = renderCollectionPage("all"); break;
         case "kurtis": root.innerHTML = renderCollectionPage("kurtis"); break;
-        case "tops": root.innerHTML = renderTopsPage(); break;
+        case "tops": root.innerHTML = PRODUCTS.some(p => p.category === "tops") ? renderCollectionPage("tops") : renderTopsPage(); break;
         case "product": root.innerHTML = renderProductDetail(); break;
         case "search": root.innerHTML = renderSearchPage(); break;
         case "wishlist": root.innerHTML = renderWishlistPage(); break;
