@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:18:50.703Z",
+  "updatedAt": "2026-12-07T15:20:29.129Z",
   "config": {
     "brandName": "MAACHAMUNDCREATION",
     "topBanner": "Buy Any 2 Kurtis & Get FREE Delivery • Prepaid UPI Only",
@@ -85,27 +85,6 @@
         "Plum Purple"
       ],
       "description": "Elegant plum purple Bamboo Cotton 3-piece suit featuring a framed ivory-and-gold floral yoke embroidery, functional side pocket, matching narrow straight pants, and an ethnic block-printed dupatta."
-    },
-    {
-      "id": "purvi-rust-set",
-      "name": "Purvi Rust 3-Piece Bamboo Cotton Set",
-      "category": "kurtis",
-      "price": 949,
-      "mrp": 1499,
-      "stock": 10,
-      "image": "bamboo_cotton_rust.jpg",
-      "fabric": "Soft Bamboo Cotton",
-      "setIncludes": "Lotus Yoke Kurti + Straight Pant + Ikat Printed Dupatta",
-      "sizes": [
-        "M (38)",
-        "L (40)",
-        "XL (42)",
-        "XXL (44)"
-      ],
-      "colors": [
-        "Warm Rust Terracotta"
-      ],
-      "description": "Warm terracotta rust Bamboo Cotton 3-piece kurti set detailed with an ornate ivory-gold lotus motif on the scoop-neck yoke, tailored straight pants, and a bold geometric ikat-inspired printed dupatta."
     },
     {
       "id": "short-kurti-420",
