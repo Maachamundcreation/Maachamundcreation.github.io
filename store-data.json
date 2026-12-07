@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T19:25:49.294Z",
+  "updatedAt": "2026-12-07T19:26:14.272Z",
   "config": {
     "brandName": "MAACHAMUNDCREATION",
     "topBanner": "Buy Any 2 Kurtis & Get FREE Delivery • Prepaid UPI Only",
@@ -51,7 +51,7 @@
       "price": 749,
       "mrp": 1199,
       "stock": 12,
-      "image": "co-ord_navy.jpg",
+      "image": "images/panihari-teal-set-mxdnv4gn.jpg",
       "fabric": "Pure Breathable Cotton",
       "setIncludes": "Embroidered Straight Kurti + Matching Wide Palazzo",
       "sizes": [
@@ -64,7 +64,8 @@
       "colors": [
         "Deep Teal Blue"
       ],
-      "description": "Comfortable all-day deep teal cotton kurti featuring an intricate Rajasthani Panihari chest motif and delicate coral-pink scattered micro-butis. Paired with matching straight wide-leg palazzo pants."
+      "description": "Comfortable all-day deep teal cotton kurti featuring an intricate Rajasthani Panihari chest motif and delicate coral-pink scattered micro-butis. Paired with matching straight wide-leg palazzo pants.",
+      "featured": true
     },
     {
       "id": "purvi-purple-set",
