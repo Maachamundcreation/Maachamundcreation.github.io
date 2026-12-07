@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T19:26:28.871Z",
+  "updatedAt": "2026-12-07T19:28:18.952Z",
   "config": {
     "brandName": "MAACHAMUNDCREATION",
     "topBanner": "Buy Any 2 Kurtis & Get FREE Delivery • Prepaid UPI Only",
@@ -101,6 +101,30 @@
       "image": "images/short-kurti-420-mxdf0tem.jpg",
       "fabric": "Pure cotton",
       "setIncludes": "Only kurti",
+      "sizes": [
+        "S (36)",
+        "M (38)",
+        "L (40)",
+        "XL (42)",
+        "XXL (44)"
+      ],
+      "colors": [
+        "As Shown"
+      ],
+      "description": ""
+    },
+    {
+      "id": "3-pice-831",
+      "name": "3 pice",
+      "shortName": "3 pice",
+      "category": "kurtis",
+      "featured": true,
+      "price": 50,
+      "mrp": 100,
+      "stock": 10,
+      "image": "images/3-pice-831-mxdnxr0w.jpg",
+      "fabric": "Pure cotton",
+      "setIncludes": "Yoke Embroidered Kurti (With Pocket) + Straight Pant + Printed Dupatta",
       "sizes": [
         "S (36)",
         "M (38)",
