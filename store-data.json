@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T19:26:14.272Z",
+  "updatedAt": "2026-12-07T19:26:28.871Z",
   "config": {
     "brandName": "MAACHAMUNDCREATION",
     "topBanner": "Buy Any 2 Kurtis & Get FREE Delivery • Prepaid UPI Only",
@@ -74,7 +74,7 @@
       "price": 949,
       "mrp": 1499,
       "stock": 10,
-      "image": "bamboo_cotton_purple.jpg",
+      "image": "images/purvi-purple-set-mxdnvf6y.jpg",
       "fabric": "Soft Bamboo Cotton (With Pocket)",
       "setIncludes": "Yoke Embroidered Kurti (With Pocket) + Straight Pant + Printed Dupatta",
       "sizes": [
@@ -86,7 +86,8 @@
       "colors": [
         "Plum Purple"
       ],
-      "description": "Elegant plum purple Bamboo Cotton 3-piece suit featuring a framed ivory-and-gold floral yoke embroidery, functional side pocket, matching narrow straight pants, and an ethnic block-printed dupatta."
+      "description": "Elegant plum purple Bamboo Cotton 3-piece suit featuring a framed ivory-and-gold floral yoke embroidery, functional side pocket, matching narrow straight pants, and an ethnic block-printed dupatta.",
+      "featured": true
     },
     {
       "id": "short-kurti-420",
