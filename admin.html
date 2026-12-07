@@ -267,7 +267,7 @@
         price: 899,
         mrp: 1399,
         stock: 15,
-        image: "silk_wine.png",
+        image: "silk_wine.jpg",
         fabric: "Premium Mul Chanderi",
         setIncludes: "Embroidered Kurti + Palazzo Pant + Sheer Buti Dupatta",
         sizes: ["S (36)", "M (38)", "L (40)", "XL (42)", "XXL (44)"],
@@ -281,7 +281,7 @@
         price: 749,
         mrp: 1199,
         stock: 12,
-        image: "co-ord_navy.png",
+        image: "co-ord_navy.jpg",
         fabric: "Pure Breathable Cotton",
         setIncludes: "Embroidered Straight Kurti + Matching Wide Palazzo",
         sizes: ["S (36)", "M (38)", "L (40)", "XL (42)", "XXL (44)"],
@@ -295,7 +295,7 @@
         price: 949,
         mrp: 1499,
         stock: 10,
-        image: "bamboo_cotton_purple.png",
+        image: "bamboo_cotton_purple.jpg",
         fabric: "Soft Bamboo Cotton (With Pocket)",
         setIncludes: "Yoke Embroidered Kurti (With Pocket) + Straight Pant + Printed Dupatta",
         sizes: ["M (38)", "L (40)", "XL (42)", "XXL (44)"],
@@ -309,7 +309,7 @@
         price: 949,
         mrp: 1499,
         stock: 10,
-        image: "bamboo_cotton_rust.png",
+        image: "bamboo_cotton_rust.jpg",
         fabric: "Soft Bamboo Cotton",
         setIncludes: "Lotus Yoke Kurti + Straight Pant + Ikat Printed Dupatta",
         sizes: ["M (38)", "L (40)", "XL (42)", "XXL (44)"],
@@ -318,26 +318,24 @@
       }
     ];
 
-    const APPS_SCRIPT_CODE = `function doGet(e) {
-  var p = CacheService.getScriptCache().get("store_payload") || PropertiesService.getScriptProperties().getProperty("store_payload");
-  return ContentService.createTextOutput(p || "{}").setMimeType(ContentService.MimeType.JSON);
-}
-function doPost(e) {
-  var body = e.postData ? e.postData.contents : "{}";
-  PropertiesService.getScriptProperties().setProperty("store_payload", body);
-  CacheService.getScriptCache().put("store_payload", body, 21600);
-  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
-}`;
+
+
+    const GH_OWNER = "Maachamundcreation";
+    const GH_REPO = "Maachamundcreation.github.io";
+    const GH_BRANCH = "main";
+    const DATA_FILE = "store-data.json";
 
     let state = {
       unlocked: sessionStorage.getItem("mcc_separate_admin_ok") === "1",
       tab: "products",
       editingId: null,
-      products: JSON.parse(localStorage.getItem("mcc_admin_products") || "null") || JSON.parse(JSON.stringify(INITIAL_PRODUCTS)),
-      settings: JSON.parse(localStorage.getItem("mcc_admin_settings") || "null") || { ...DEFAULT_SETTINGS },
-      cloudUrl: localStorage.getItem("mcc_live_cloud_url") || "",
+      products: JSON.parse(JSON.stringify(INITIAL_PRODUCTS)),
+      settings: { ...DEFAULT_SETTINGS },
+      token: localStorage.getItem("mcc_gh_token") || "",
       pendingImagePreview: "",
-      savingLive: false
+      savingLive: false,
+      loading: false,
+      loaded: false
     };
 
     function getAdminPin() { return localStorage.getItem("mcc_admin_pin") || "1234"; }
@@ -349,11 +347,7 @@ function doPost(e) {
       setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    function saveLocalBackup() {
-      localStorage.setItem("mcc_admin_products", JSON.stringify(state.products));
-      localStorage.setItem("mcc_admin_settings", JSON.stringify(state.settings));
-      if (state.cloudUrl) localStorage.setItem("mcc_live_cloud_url", state.cloudUrl);
-    }
+    function saveLocalBackup() { /* data ab GitHub ma save thay che, browser ma nahi */ }
 
     function makeAdminFallback(imgName) {
       let col = "#6E1E32", acc = "#E5C17B", lbl = "Kurti Set";
@@ -373,7 +367,7 @@ function doPost(e) {
     }
 
     function resolveAdminImgUrl(imgPath) {
-      if (!imgPath) return makeAdminFallback("silk_wine.png");
+      if (!imgPath) return makeAdminFallback("silk_wine.jpg");
       const trimmed = String(imgPath).trim();
       if (trimmed.startsWith("data:") || trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
         return trimmed;
@@ -402,61 +396,105 @@ function doPost(e) {
           singleItemShipping: Number(state.settings.singleItemShipping),
           freeShippingMinItems: Number(state.settings.freeShippingMinItems),
           deliveryDays: state.settings.deliveryDays,
-          liveCloudUrl: state.cloudUrl
+          aboutText: state.settings.aboutText
         },
         products: state.products
       };
     }
 
-    async function pushToAppsScriptCloud() {
-      const payload = buildStorePayload();
-      await fetch(state.cloudUrl, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
+    // ---------- GitHub helpers ----------
+    function ghUrl(path) {
+      return `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${path}`;
+    }
+    function ghHeaders() {
+      return { "Authorization": "Bearer " + state.token, "Accept": "application/vnd.github+json" };
+    }
+    function toB64(str) { return btoa(unescape(encodeURIComponent(str))); }
+    function fromB64(b64) { return decodeURIComponent(escape(atob(b64.replace(/\s/g, "")))); }
+
+    async function ghGetFile(path) {
+      const res = await fetch(ghUrl(path) + "?ref=" + GH_BRANCH + "&t=" + Date.now(), { headers: ghHeaders(), cache: "no-store" });
+      if (res.status === 404) return null;
+      if (res.status === 401 || res.status === 403) throw new Error("TOKEN");
+      if (!res.ok) throw new Error("GET " + res.status);
+      return res.json();
+    }
+    async function ghPutFile(path, contentB64, message) {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const existing = await ghGetFile(path);
+        const body = { message, content: contentB64, branch: GH_BRANCH };
+        if (existing && existing.sha) body.sha = existing.sha;
+        const res = await fetch(ghUrl(path), { method: "PUT", headers: { ...ghHeaders(), "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        if (res.ok) return true;
+        if (res.status === 401 || res.status === 403) throw new Error("TOKEN");
+        if (res.status !== 409 && res.status !== 422) throw new Error("PUT " + res.status);
+      }
+      throw new Error("CONFLICT");
     }
 
-    async function publishChangesToLiveWebsite(actionLabel = "Update store via Admin Panel") {
-      saveLocalBackup();
-
-      if (state.cloudUrl) {
-        state.savingLive = true;
-        render();
-        try {
-          await pushToAppsScriptCloud();
-          state.savingLive = false;
-          showToast("✅ " + actionLabel);
-          render();
-          return;
-        } catch (err) {
-          state.savingLive = false;
-          showToast("Saved locally (check Cloud URL)");
-          render();
-          return;
+    // data:image -> repo ma images/ folder ma upload, product.image = "images/xxx.jpg"
+    async function uploadPendingImages() {
+      for (const p of state.products) {
+        if (typeof p.image === "string" && p.image.startsWith("data:")) {
+          const b64 = p.image.split(",")[1];
+          const fname = "images/" + p.id + "-" + Date.now().toString(36) + ".jpg";
+          await ghPutFile(fname, b64, "Add product photo: " + p.name);
+          p.image = fname;
         }
       }
+    }
 
-      showToast("✅ Saved (" + actionLabel + ")");
-      render();
+    let publishRunning = false, publishAgain = false, lastLabel = "";
+    async function publishChangesToLiveWebsite(actionLabel = "Update store via Admin Panel") {
+      lastLabel = actionLabel;
+      if (!state.token) {
+        showToast("Pehla GitHub Token connect karo (Live Sync tab)");
+        state.tab = "connect"; render();
+        return;
+      }
+      if (publishRunning) { publishAgain = true; return; }
+      publishRunning = true;
+      do {
+        publishAgain = false;
+        state.savingLive = true; render();
+        try {
+          await uploadPendingImages();
+          const json = JSON.stringify(buildStorePayload(), null, 2);
+          await ghPutFile(DATA_FILE, toB64(json), "Admin: " + lastLabel);
+          showToast("✅ " + lastLabel + " — live site ma 1 minute ma dekhase");
+        } catch (err) {
+          showToast(err.message === "TOKEN" ? "❌ Token galat/expire che — navo token nakho" : "❌ Save nathi thayu: " + err.message);
+          if (err.message === "TOKEN") state.tab = "connect";
+          publishAgain = false;
+        }
+        state.savingLive = false; render();
+      } while (publishAgain);
+      publishRunning = false;
     }
 
     async function syncFromLiveStore(silent = false) {
-      if (!state.cloudUrl) return;
+      state.loading = true; render();
       try {
-        const res = await fetch(state.cloudUrl + (state.cloudUrl.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.config) state.settings = { ...state.settings, ...data.config };
-          if (data && Array.isArray(data.products)) {
-            state.products = data.products;
-          }
-          saveLocalBackup();
-          if (!silent) showToast("Synced with Live Store!");
-          render();
+        let data = null;
+        if (state.token) {
+          const f = await ghGetFile(DATA_FILE);
+          if (f && f.content) data = JSON.parse(fromB64(f.content));
+        } else {
+          const res = await fetch(DATA_FILE + "?t=" + Date.now(), { cache: "no-store" });
+          if (res.ok) data = await res.json();
         }
-      } catch (e) {}
+        if (data) {
+          if (data.config) state.settings = { ...DEFAULT_SETTINGS, ...state.settings, ...data.config };
+          if (Array.isArray(data.products)) state.products = data.products;
+          state.loaded = true;
+          if (!silent) showToast("Live store thi load thayu ✅");
+        } else {
+          state.loaded = true;
+        }
+      } catch (e) {
+        if (!silent) showToast("Load nathi thayu: " + e.message);
+      }
+      state.loading = false; render();
     }
 
     function handlePhoneImageSelect(inputEl) {
@@ -464,18 +502,24 @@ function doPost(e) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
-        const dataUrl = ev.target.result;
-        if (typeof dataUrl === "string" && dataUrl.startsWith("data:")) {
+        const img = new Image();
+        img.onload = () => {
+          const MAX = 1000;
+          const scale = Math.min(1, MAX / Math.max(img.width, img.height));
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          const dataUrl = c.toDataURL("image/jpeg", 0.85);
           state.pendingImagePreview = dataUrl;
-        }
-        const fnInput = document.getElementById("pImage");
-        if (fnInput) fnInput.value = dataUrl || "silk_wine.png";
-        const prevImg = document.getElementById("pImgPreview");
-        if (prevImg) {
-          prevImg.dataset.fbApplied = "";
-          prevImg.src = dataUrl;
-        }
-        showToast("Photo attached!");
+          const fnInput = document.getElementById("pImage");
+          if (fnInput) fnInput.value = "photo-selected.jpg";
+          const prevImg = document.getElementById("pImgPreview");
+          if (prevImg) { prevImg.dataset.fbApplied = ""; prevImg.src = dataUrl; }
+          showToast("Photo attached! Save karo tyare live thase");
+        };
+        img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     }
@@ -519,7 +563,7 @@ function doPost(e) {
       const stock = Math.max(0, Number(document.getElementById("pStock").value) || 0);
       const fabric = document.getElementById("pFabric").value.trim() || "Premium Cotton";
       const setIncludes = document.getElementById("pIncludes").value.trim() || "Kurti Set";
-      const image = (state.pendingImagePreview || document.getElementById("pImage").value.trim() || "silk_wine.png");
+      const image = (state.pendingImagePreview || document.getElementById("pImage").value.trim() || "silk_wine.jpg");
       const sizes = document.getElementById("pSizes").value.split(",").map(s => s.trim()).filter(Boolean);
       const colors = document.getElementById("pColors").value.split(",").map(c => c.trim()).filter(Boolean);
       const description = document.getElementById("pDesc").value.trim();
@@ -572,18 +616,28 @@ function doPost(e) {
       await publishChangesToLiveWebsite("Website settings updated");
     }
 
-    function saveCloudSyncConfig(e) {
+    async function saveCloudSyncConfig(e) {
       e.preventDefault();
-      state.cloudUrl = document.getElementById("cloudUrlInput").value.trim();
-      localStorage.setItem("mcc_live_cloud_url", state.cloudUrl);
-      saveLocalBackup();
-      showToast("Live Sync URL Saved!");
-      publishChangesToLiveWebsite("Live store synced");
+      const t = document.getElementById("cloudUrlInput").value.trim();
+      state.token = t;
+      localStorage.setItem("mcc_gh_token", t);
+      showToast("Token check thai rahyo che...");
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}`, { headers: ghHeaders() });
+        if (!res.ok) throw new Error("bad");
+        const info = await res.json();
+        if (!info.permissions || !info.permissions.push) throw new Error("noperm");
+        showToast("✅ Connected! Ab badhu live site par save thase");
+        state.tab = "products";
+        await syncFromLiveStore(true);
+      } catch (err) {
+        state.token = ""; localStorage.removeItem("mcc_gh_token");
+        showToast("❌ Token barabar nathi / permission nathi");
+        render();
+      }
     }
-
-    function copyScriptCode() {
-      navigator.clipboard?.writeText(APPS_SCRIPT_CODE);
-      showToast("Apps Script Code Copied!");
+    function disconnectToken() {
+      state.token = ""; localStorage.removeItem("mcc_gh_token"); render();
     }
 
     function render() {
@@ -609,15 +663,16 @@ function doPost(e) {
       const editItem = state.editingId ? state.products.find(x => x.id === state.editingId) : null;
 
       root.innerHTML = `
-        <div class="status-box ${state.cloudUrl ? 'connected' : ''}">
+        <div class="status-box ${state.token ? 'connected' : ''}">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <div>
-              <strong>${state.cloudUrl ? '● Google Script Live Sync Active' : '○ Connect Google Script Web App URL'}</strong>
-              <div style="font-size:12px; margin-top:2px;">${state.cloudUrl ? 'Adding, removing, and editing products updates live immediately.' : 'Paste your deployed Google Apps Script URL in Live Sync tab.'}</div>
+              <strong>${state.token ? '● Live Sync Active (GitHub)' : '○ GitHub Token connect karo'}</strong>
+              <div style="font-size:12px; margin-top:2px;">${state.token ? 'Add / remove / edit / stock — badhu live site par save thay che.' : 'Token vagar live site update nahi thay. Live Sync tab ma setup karo.'}</div>
             </div>
-            <button class="btn-sm" onclick="state.tab='connect'; render();">${state.cloudUrl ? 'Sync Settings' : 'Setup Now →'}</button>
+            <button class="btn-sm" onclick="state.tab='connect'; render();">${state.token ? 'Sync Settings' : 'Setup Now →'}</button>
           </div>
         </div>
+        ${state.loading ? '<div class="card" style="text-align:center; padding:14px; font-size:13px;">Live store thi data load thai rahyo che...</div>' : ''}
 
         ${state.savingLive ? `<div class="card" style="text-align:center; padding:24px;"><strong style="font-size:15px;">Syncing changes to live website...</strong><div style="font-size:12.5px; color:var(--muted); margin-top:4px;">Please wait 1–2 seconds</div></div>` : ''}
 
@@ -666,10 +721,10 @@ function doPost(e) {
                 <label>Select Product Photo from Phone</label>
                 <input type="file" accept="image/*" class="form-input" onchange="handlePhoneImageSelect(this)" />
                 <div style="display:flex; align-items:center; gap:12px; margin-top:8px;">
-                  <img id="pImgPreview" class="prod-thumb" src="${state.pendingImagePreview || resolveAdminImgUrl(editItem ? editItem.image : 'silk_wine.png')}" onerror="handleAdminImgError(this, '${editItem ? editItem.image : 'silk_wine.png'}')" />
+                  <img id="pImgPreview" class="prod-thumb" src="${state.pendingImagePreview || resolveAdminImgUrl(editItem ? editItem.image : 'silk_wine.jpg')}" onerror="handleAdminImgError(this, '${editItem ? editItem.image : 'silk_wine.jpg'}')" />
                   <div style="flex:1;">
                     <label style="font-size:11px;">Image Filename or URL</label>
-                    <input required class="form-input" id="pImage" value="${editItem ? editItem.image : ''}" placeholder="e.g. silk_wine.png or pick photo" />
+                    <input required class="form-input" id="pImage" value="${editItem ? editItem.image : ''}" placeholder="e.g. silk_wine.jpg or pick photo" />
                   </div>
                 </div>
               </div>
@@ -731,25 +786,27 @@ function doPost(e) {
 
         ${state.tab === 'connect' ? `
           <div class="card">
-            <h2 style="font-size:26px; margin-bottom:6px;">Google Apps Script Live Sync</h2>
+            <h2 style="font-size:26px; margin-bottom:6px;">Live Sync Setup (ek j vaar)</h2>
             <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
-              Deploy this free Google Apps Script once and paste its Web App URL below so add, remove, stock, and settings changes update your live site automatically:
+              Admin panel tamari GitHub repo ma <strong>store-data.json</strong> ane photos save kare che, etle badha device ma ane live site par same data dekhase.
             </p>
             <ol style="font-size:12.5px; color:var(--muted); padding-left:18px; margin-bottom:10px; line-height:1.75;">
-              <li>Open <strong>script.google.com</strong> in Chrome and tap <strong>New project</strong>.</li>
-              <li>Paste the code below and tap <strong>Deploy → New deployment → Web app</strong>.</li>
-              <li>Set <strong>Who has access</strong> to <strong>Anyone</strong>, deploy, and copy the <strong>Web app URL</strong>.</li>
+              <li>GitHub ma jao: <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</strong>.</li>
+              <li>Repository access: <strong>Only select repositories → Maachamundcreation.github.io</strong>.</li>
+              <li>Permissions → Repository permissions → <strong>Contents: Read and write</strong>. Expiry: 1 year.</li>
+              <li>Generate karo ane token (github_pat_...) niche paste karo.</li>
             </ol>
-            <button type="button" class="btn-sm" onclick="copyScriptCode()">Copy Apps Script Code</button>
-            <pre class="code-snippet">${APPS_SCRIPT_CODE}</pre>
-
             <form onsubmit="saveCloudSyncConfig(event)">
               <div class="form-group">
-                <label>Google Apps Script Web App URL *</label>
-                <input required type="url" class="form-input" id="cloudUrlInput" value="${state.cloudUrl}" placeholder="https://script.google.com/macros/s/.../exec" />
+                <label>GitHub Token *</label>
+                <input required type="password" class="form-input" id="cloudUrlInput" value="${state.token}" placeholder="github_pat_..." />
               </div>
-              <button type="submit" class="btn-primary">Save &amp; Sync Live Now</button>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn-primary">Save &amp; Connect</button>
+                ${state.token ? '<button type="button" class="btn-sm danger" onclick="disconnectToken()">Disconnect</button>' : ''}
+              </div>
             </form>
+            <p style="font-size:11.5px; color:var(--muted); margin-top:10px;">Token fakt tamara browser ma save thay che. Biji vaar navu device vaparo to token farithi nakhvo padse.</p>
           </div>
         ` : ''}
       `;
