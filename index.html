@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Maachamundcreation | Ladies Kurtis & Tops</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFEA;
+      --ink: #1B1918;
+      --muted: #6B6560;
+      --border: #E5DFD7;
+      --accent: #6E1E32;
+      --accent-dark: #4F1322;
+      --gold: #B08D57;
+      --navy-ticker: #132238;
+      --success: #1E6F50;
+      --shadow-sm: 0 2px 10px rgba(27, 25, 24, 0.05);
+      --shadow-md: 0 12px 30px rgba(27, 25, 24, 0.10);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Top Offer Strip */
+    .top-strip {
+      background: var(--accent);
+      color: #FFF9F2;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-align: center;
+      padding: 7px 12px;
+      text-transform: uppercase;
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      max-width: 1220px;
+      margin: 0 auto;
+      height: 60px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .badge-count {
+      position: absolute;
+      top: 2px;
+      right: 1px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 195px;
+    }
+
+    @media (min-width: 640px) {
+      .brand-logo {
+        font-size: 24px;
+        max-width: none;
+      }
+    }
+
+    .desktop-links {
+      display: none;
+      gap: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .desktop-links button:hover,
+    .desktop-links button.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    @media (min-width: 900px) {
+      .desktop-links {
+        display: flex;
+      }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* Interactive Hanger Rack Hero */
+    .rack-hero {
+      background: radial-gradient(circle at 50% 25%, #FFFFFF 0%, #F4EFE8 72%, #EAE2D7 100%);
+      border-bottom: 1px solid var(--border);
+      padding-top: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .rack-header {
+      text-align: center;
+      padding: 0 16px 10px;
+    }
+
+    .rack-eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .rack-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 2px 0 10px;
+    }
+
+    @media (min-width: 768px) {
+      .rack-title {
+        font-size: 38px;
+      }
+    }
+
+    .filter-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .pill-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* Steel Rod & Hanging Garments */
+    .rack-stage {
+      position: relative;
+      max-width: 1160px;
+      margin: 14px auto 0;
+      padding-top: 14px;
+    }
+
+    .steel-rod {
+      position: absolute;
+      top: 22px;
+      left: 0;
+      right: 0;
+      height: 11px;
+      background: linear-gradient(180deg, #E8ECF0 0%, #9CA5B0 45%, #F4F7FA 72%, #6E7680 100%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+      z-index: 2;
+    }
+
+    .rod-cap-left, .rod-cap-right {
+      position: absolute;
+      top: 16px;
+      width: 14px;
+      height: 23px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #B5BDC6, #5E6670);
+      z-index: 3;
+    }
+    .rod-cap-left { left: 4px; }
+    .rod-cap-right { right: 4px; }
+
+    .hangers-track {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 6px 24px 18px;
+      scrollbar-width: none;
+    }
+
+    .hangers-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .hangers-track {
+        justify-content: center;
+        gap: 24px;
+        padding: 6px 32px 22px;
+      }
+    }
+
+    .hanger-slot {
+      flex: 0 0 185px;
+      scroll-snap-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease, opacity 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      z-index: 4;
+      opacity: 0.86;
+    }
+
+    @media (min-width: 768px) {
+      .hanger-slot {
+        flex: 0 0 225px;
+      }
+    }
+
+    .hanger-slot.active {
+      transform: scale(1.07) translateY(4px);
+      opacity: 1;
+      z-index: 6;
+      filter: drop-shadow(0 16px 22px rgba(27, 25, 24, 0.18));
+    }
+
+    .hanger-slot:hover {
+      opacity: 1;
+      transform: scale(1.05) translateY(2px);
+    }
+
+    .garment-wrap {
+      width: 100%;
+      height: 285px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .garment-wrap {
+        height: 345px;
+      }
+    }
+
+    .garment-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: top center;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .slot-tag {
+      margin-top: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .hanger-slot.active .slot-tag {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Active Spotlight Bar under Rack */
+    .spotlight-bar {
+      max-width: 680px;
+      margin: 4px auto 22px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-left: 14px;
+      margin-right: 14px;
+    }
+
+    @media (min-width: 710px) {
+      .spotlight-bar {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .spotlight-info h3 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .spotlight-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .spotlight-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 3px;
+    }
+
+    .spotlight-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .arrow-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .cta-primary {
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .cta-primary:hover {
+      background: var(--accent);
+    }
+
+    .cta-accent {
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .cta-accent:hover {
+      background: var(--accent-dark);
+    }
+
+    .cta-outline {
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      background: transparent;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Scrolling Marquee Ticker */
+    .marquee-bar {
+      background: var(--navy-ticker);
+      color: #F8FAFC;
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .marquee-inner {
+      display: inline-block;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Main Container & Sections */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 16px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .section-head h2 {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .link-subtle {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Trust Strip */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .trust-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .trust-card strong {
+      display: block;
+      font-size: 12px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .trust-card span {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
+    /* Product Cards Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-media {
+      position: relative;
+      background: linear-gradient(180deg, #F7F4EF 0%, #EFEAE2 100%);
+      height: 235px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    @media (min-width: 768px) {
+      .card-media {
+        height: 280px;
+      }
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .card-badge.new {
+      background: var(--success);
+    }
+
+    .wish-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .wish-btn.active {
+      color: #D92D4B;
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .card-fabric {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 3px 0 6px;
+      cursor: pointer;
+    }
+
+    .card-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      gap: 6px;
+    }
+
+    .price-now {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .price-mrp {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-left: 4px;
+    }
+
+    .quick-add {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    .quick-add:hover {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* Product Details Page */
+    .pdp-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    @media (min-width: 820px) {
+      .pdp-wrap {
+        grid-template-columns: 1fr 1fr;
+        padding: 28px;
+      }
+    }
+
+    .pdp-image-box {
+      background: linear-gradient(180deg, #F8F5F0 0%, #EDE7DD 100%);
+      border-radius: 14px;
+      height: 370px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+    }
+
+    @media (min-width: 820px) {
+      .pdp-image-box {
+        height: 460px;
+      }
+    }
+
+    .pdp-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .size-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 18px;
+    }
+
+    .size-chip {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #fff;
+    }
+
+    .size-chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .color-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      background: var(--bg);
+    }
+
+    .color-chip.active {
+      border-color: var(--accent);
+      background: #FDF2F4;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Forms, Cards, Legal, FAQ */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Drawer & Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 16, 15, 0.52);
+      z-index: 120;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .overlay {
+        align-items: center;
+      }
+    }
+
+    .drawer-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 20px 20px 0 0;
+      padding: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .drawer-sheet {
+        border-radius: 18px;
+      }
+    }
+
+    .menu-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 285px;
+      background: var(--surface);
+      z-index: 130;
+      padding: 20px;
+      transform: translateX(-100%);
+      transition: transform 0.28s ease;
+      overflow-y: auto;
+      box-shadow: var(--shadow-md);
+    }
+
+    .menu-drawer.open {
+      transform: translateX(0);
+    }
+
+    .menu-list {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    .menu-list li {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-list button {
+      width: 100%;
+      text-align: left;
+      padding: 13px 4px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .offer-meter {
+      background: #F4EFE8;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+
+    .meter-track {
+      height: 6px;
+      background: #DDD5CA;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 7px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: var(--success);
+      transition: width 0.3s ease;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      padding: 36px 16px 28px;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      }
+    }
+
+    .footer-col h4 {
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .footer-col button {
+      text-align: left;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-col button:hover {
+      color: var(--accent);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      margin: 4px 4px 0 0;
+      background: var(--bg);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--ink);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 200;
+      transition: transform 0.25s ease;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      font-weight: 600;
+      font-size: 14.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .faq-a {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement -->
+  <div class="top-strip">
+    Buy Any 2 Kurtis &amp; Get FREE Delivery • Prepaid UPI Only
+  </div>
+
+  <!-- Sticky Header -->
+  <header>
+    <div class="nav-bar">
+      <div class="nav-left">
+        <button class="icon-btn" onclick="toggleMenu(true)" aria-label="Menu">
+          <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <button class="brand-logo" onclick="navigate('home')">MAACHAMUNDCREATION</button>
+      </div>
+
+      <nav class="desktop-links">
+        <button onclick="navigate('home')">Home</button>
+        <button onclick="navigate('collections')">All Collections</button>
+        <button onclick="navigate('kurtis')">Kurtis</button>
+        <button onclick="navigate('tops')">Tops</button>
+        <button onclick="navigate('about')">About Us</button>
+        <button onclick="navigate('contact')">Contact &amp; FAQ</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="navigate('search')" aria-label="Search">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button class="icon-btn" onclick="navigate('wishlist')" aria-label="Wishlist">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.7-9.5-9.2C1 7.8 3.5 4.5 7 4.5c2 0 3.7 1.1 5 2.7 1.3-1.6 3-2.7 5-2.7 3.5 0 6 3.3 4.5 6.8-2 4.5-9.5 9.2-9.5 9.2z"/></svg>
+          <span class="badge-count" id="wishBadge">0</span>
+        </button>
+        <button class="icon-btn" onclick="navigate('account')" aria-label="Account">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.8 5-5.5 8-5.5s6.2 1.7 8 5.5"/></svg>
+        </button>
+        <button class="icon-btn" onclick="openCartDrawer()" aria-label="Cart">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+          <span class="badge-count" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-out Mobile Navigation Drawer -->
+  <div class="overlay" id="menuOverlay" onclick="if(event.target===this) toggleMenu(false)"></div>
+  <aside class="menu-drawer" id="menuDrawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="serif" style="font-weight:700; font-size:19px; letter-spacing:0.1em;">MAACHAMUNDCREATION</span>
+      <button class="icon-btn" onclick="toggleMenu(false)">✕</button>
+    </div>
+    <ul class="menu-list">
+      <li><button onclick="navigate('home'); toggleMenu(false)">Home (Interactive Rack)</button></li>
+      <li><button onclick="navigate('collections'); toggleMenu(false)">All Collections</button></li>
+      <li><button onclick="navigate('kurtis'); toggleMenu(false)">Kurtis Category</button></li>
+      <li><button onclick="navigate('tops'); toggleMenu(false)">Ladies Tops Category</button></li>
+      <li><button onclick="navigate('bestselling'); toggleMenu(false)">Best Selling</button></li>
+      <li><button onclick="navigate('newarrivals'); toggleMenu(false)">New Arrivals</button></li>
+      <li><button onclick="navigate('wishlist'); toggleMenu(false)">My Wishlist</button></li>
+      <li><button onclick="navigate('account'); toggleMenu(false)">My Account / Login</button></li>
+      <li><button onclick="navigate('tracking'); toggleMenu(false)">Order History &amp; Tracking</button></li>
+      <li><button onclick="navigate('about'); toggleMenu(false)">About Us</button></li>
+      <li><button onclick="navigate('contact'); toggleMenu(false)">Contact Us &amp; FAQ</button></li>
+    </ul>
+  </aside>
+
+  <!-- Main Dynamic View Root -->
+  <main id="appRoot"></main>
+
+  <!-- Slide-over Cart Drawer -->
+  <div class="overlay" id="cartOverlay" onclick="if(event.target===this) closeCartDrawer()">
+    <div class="drawer-sheet" id="cartSheet"></div>
+  </div>
+
+  <!-- Size Guide Modal -->
+  <div class="overlay" id="sizeOverlay" onclick="if(event.target===this) closeSizeModal()">
+    <div class="drawer-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-size:24px;">Kurti Size Chart (Inches)</h3>
+        <button class="icon-btn" onclick="closeSizeModal()">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">Measure a well-fitting kurti from armpit to armpit and double it for Bust size.</p>
+      <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:center;">
+        <thead>
+          <tr style="background:var(--surface-soft); border-bottom:1px solid var(--border);">
+            <th style="padding:9px;">Size</th>
+            <th style="padding:9px;">Bust</th>
+            <th style="padding:9px;">Waist</th>
+            <th style="padding:9px;">Hip</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px; font-weight:600;">S</td><td>36"</td><td>32"</td><td>38"</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px; font-weight:600;">M</td><td>38"</td><td>34"</td><td>40"</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px; font-weight:600;">L</td><td>40"</td><td>36"</td><td>42"</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px; font-weight:600;">XL</td><td>42"</td><td>38"</td><td>44"</td></tr>
+          <tr><td style="padding:8px; font-weight:600;">XXL</td><td>44"</td><td>40"</td><td>46"</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h3 style="font-size:22px; letter-spacing:0.12em; margin-bottom:10px;">MAACHAMUNDCREATION</h3>
+        <p style="font-size:13.5px; color:var(--muted); max-width:340px;">
+          Thoughtfully curated Indian ladies tops and kurtis in breathable Mul Chanderi, Bamboo Cotton, and Soft Cotton. Crafted for daily, office, and festive elegance.
+        </p>
+        <div style="margin-top:12px;">
+          <span class="tag-pill">Buy 2 Free Delivery</span>
+          <span class="tag-pill">Prepaid UPI Only</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><button onclick="navigate('collections')">All Collections</button></li>
+          <li><button onclick="navigate('kurtis')">Kurtis Category</button></li>
+          <li><button onclick="navigate('tops')">Ladies Tops</button></li>
+          <li><button onclick="navigate('bestselling')">Best Selling</button></li>
+          <li><button onclick="navigate('newarrivals')">New Arrivals</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><button onclick="navigate('account')">My Account / Login</button></li>
+          <li><button onclick="navigate('tracking')">Order History &amp; Tracking</button></li>
+          <li><button onclick="navigate('wishlist')">My Wishlist</button></li>
+          <li><button onclick="navigate('about')">About Us</button></li>
+          <li><button onclick="navigate('contact')">Contact &amp; FAQ</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal &amp; Policies</h4>
+        <ul>
+          <li><button onclick="navigate('shipping')">Shipping &amp; Delivery Policy</button></li>
+          <li><button onclick="navigate('returns')">Return &amp; Exchange Policy</button></li>
+          <li><button onclick="navigate('privacy')">Privacy Policy &amp; Terms</button></li>
+        </ul>
+      </div>
+    </div>
+    <div style="max-width:1180px; margin:24px auto 0; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+      <span>© 2026 Maachamundcreation. All rights reserved.</span>
+      <span>Only Exchange on Size / Wrong Product (Unboxing Video Mandatory)</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ==========================================
+    // STORE CONFIGURATION (Easy to Edit Later)
+    // ==========================================
+    const STORE_CONFIG = {
+      brandName: "Maachamundcreation",
+      whatsappNumber: "919999999999", // Replace with your 10-digit mobile with 91 prefix
+      upiId: "maachamundcreation@upi", // Replace with your UPI ID
+      supportEmail: "maachamundcreation@gmail.com",
+      singleItemShipping: 60,
+      freeShippingMinItems: 2,
+      deliveryDays: "4–7 Business Days"
+    };
+
+    // ==========================================
+    // PRODUCT CATALOG (Exact GitHub Filenames)
+    // ==========================================
+    const PRODUCTS = [
+      {
+        id: "charvi-wine-set",
+        name: "Charvi 3-Piece Mul Chanderi Kurti Set",
+        shortName: "Charvi Wine Set",
+        category: "kurtis",
+        tag: "Best Selling",
+        price: 899,
+        mrp: 1399,
+        image: "silk_wine.png",
+        fabric: "Premium Mul Chanderi",
+        setIncludes: "Embroidered Kurti + Palazzo Pant + Sheer Buti Dupatta",
+        sizes: ["S (36)", "M (38)", "L (40)", "XL (42)", "XXL (44)"],
+        colors: ["Wine (Shown)", "Red", "Yellow", "Maroon", "Blue", "Olive"],
+        description: "Rich wine Mul Chanderi straight kurti adorned with a U-shaped zari & thread neckline placket, embroidered cuffs, and vertical floral vine work along the hem. Paired with matching wide-leg palazzo pants and a gold-buti sheer dupatta."
+      },
+      {
+        id: "panihari-teal-set",
+        name: "Panihari 2-Piece Cotton Kurti & Palazzo Set",
+        shortName: "Panihari Teal Set",
+        category: "kurtis",
+        tag: "Best Selling",
+        price: 749,
+        mrp: 1199,
+        image: "co-ord_navy.png",
+        fabric: "Pure Breathable Cotton",
+        setIncludes: "Embroidered Straight Kurti + Matching Wide Palazzo",
+        sizes: ["S (36)", "M (38)", "L (40)", "XL (42)", "XXL (44)"],
+        colors: ["Deep Teal Blue"],
+        description: "Comfortable all-day deep teal cotton kurti featuring an intricate Rajasthani Panihari chest motif and delicate coral-pink scattered micro-butis. Paired with matching straight wide-leg palazzo pants."
+      },
+      {
+        id: "purvi-purple-set",
+        name: "Purvi Purple 3-Piece Bamboo Cotton Set",
+        shortName: "Purvi Purple Set",
+        category: "kurtis",
+        tag: "New Arrival",
+        price: 949,
+        mrp: 1499,
+        image: "bamboo_cotton_purple.png",
+        fabric: "Soft Bamboo Cotton (With Pocket)",
+        setIncludes: "Yoke Embroidered Kurti (With Pocket) + Straight Pant + Printed Dupatta",
+        sizes: ["M (38)", "L (40)", "XL (42)", "XXL (44)"],
+        colors: ["Plum Purple"],
+        description: "Elegant plum purple Bamboo Cotton 3-piece suit featuring a framed ivory-and-gold floral yoke embroidery, functional side pocket, matching narrow straight pants, and an ethnic block-printed dupatta."
+      },
+      {
+        id: "purvi-rust-set",
+        name: "Purvi Rust 3-Piece Bamboo Cotton Set",
+        shortName: "Purvi Rust Set",
+        category: "kurtis",
+        tag: "New Arrival",
+        price: 949,
+        mrp: 1499,
+        image: "bamboo_cotton_rust.png",
+        fabric: "Soft Bamboo Cotton",
+        setIncludes: "Lotus Yoke Kurti + Straight Pant + Ikat Printed Dupatta",
+        sizes: ["M (38)", "L (40)", "XL (42)", "XXL (44)"],
+        colors: ["Warm Rust Terracotta"],
+        description: "Warm terracotta rust Bamboo Cotton 3-piece kurti set detailed with an ornate ivory-gold lotus motif on the scoop-neck yoke, tailored straight pants, and a bold geometric ikat-inspired printed dupatta."
+      }
+    ];
+
+    // ==========================================
+    // APP STATE (LocalStorage Persisted)
+    // ==========================================
+    let state = {
+      route: "home",
+      selectedProductId: PRODUCTS[0].id,
+      rackFilter: "all",
+      activeRackIndex: 0,
+      sortBy: "featured",
+      sizeFilter: "ALL",
+      searchQuery: "",
+      wishlist: JSON.parse(localStorage.getItem("mcc_wishlist") || "[]"),
+      cart: JSON.parse(localStorage.getItem("mcc_cart") || "[]"),
+      user: JSON.parse(localStorage.getItem("mcc_user") || "null"),
+      orders: JSON.parse(localStorage.getItem("mcc_orders") || "[]"),
+      selectedSize: "",
+      selectedColor: ""
+    };
+
+    function saveState() {
+      localStorage.setItem("mcc_wishlist", JSON.stringify(state.wishlist));
+      localStorage.setItem("mcc_cart", JSON.stringify(state.cart));
+      localStorage.setItem("mcc_user", JSON.stringify(state.user));
+      localStorage.setItem("mcc_orders", JSON.stringify(state.orders));
+      updateBadges();
+    }
+
+    function updateBadges() {
+      const wishEl = document.getElementById("wishBadge");
+      const cartEl = document.getElementById("cartBadge");
+      if (wishEl) wishEl.textContent = state.wishlist.length;
+      if (cartEl) {
+        const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        cartEl.textContent = count;
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function navigate(route, param) {
+      state.route = route;
+      if (route === "product" && param) {
+        state.selectedProductId = param;
+        const p = PRODUCTS.find(x => x.id === param) || PRODUCTS[0];
+        state.selectedSize = p.sizes[1] || p.sizes[0];
+        state.selectedColor = p.colors[0];
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    }
+
+    function toggleMenu(open) {
+      document.getElementById("menuDrawer").classList.toggle("open", open);
+      document.getElementById("menuOverlay").classList.toggle("open", open);
+    }
+
+    function openSizeModal() {
+      document.getElementById("sizeOverlay").classList.add("open");
+    }
+
+    function closeSizeModal() {
+      document.getElementById("sizeOverlay").classList.remove("open");
+    }
+
+    // ==========================================
+    // WISHLIST & CART ACTIONS
+    // ==========================================
+    function toggleWishlist(productId) {
+      const idx = state.wishlist.indexOf(productId);
+      if (idx === -1) {
+        state.wishlist.push(productId);
+        showToast("Saved to Wishlist");
+      } else {
+        state.wishlist.splice(idx, 1);
+        showToast("Removed from Wishlist");
+      }
+      saveState();
+      render();
+    }
+
+    function addToCart(productId, size, color) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      const chosenSize = size || p.sizes[1] || p.sizes[0];
+      const chosenColor = color || p.colors[0];
+      const key = `${productId}__${chosenSize}__${chosenColor}`;
+      const existing = state.cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          key,
+          productId,
+          name: p.name,
+          image: p.image,
+          price: p.price,
+          size: chosenSize,
+          color: chosenColor,
+          qty: 1
+        });
+      }
+      saveState();
+      showToast("Added to Shopping Bag");
+      openCartDrawer();
+    }
+
+    function updateCartQty(key, delta) {
+      const idx = state.cart.findIndex(x => x.key === key);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      saveState();
+      renderCartDrawer();
+      if (state.route === "checkout") render();
+    }
+
+    function getCartTotals() {
+      const totalItems = state.cart.reduce((s, i) => s + i.qty, 0);
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const shipping = totalItems === 0 ? 0 : (totalItems >= STORE_CONFIG.freeShippingMinItems ? 0 : STORE_CONFIG.singleItemShipping);
+      const total = subtotal + shipping;
+      return { totalItems, subtotal, shipping, total };
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      document.getElementById("cartOverlay").classList.add("open");
+    }
+
+    function closeCartDrawer() {
+      document.getElementById("cartOverlay").classList.remove("open");
+    }
+
+    function renderCartDrawer() {
+      const sheet = document.getElementById("cartSheet");
+      const { totalItems, subtotal, shipping, total } = getCartTotals();
+      const needed = Math.max(0, STORE_CONFIG.freeShippingMinItems - totalItems);
+      const progressPct = Math.min(100, (totalItems / STORE_CONFIG.freeShippingMinItems) * 100);
+
+      sheet.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="font-size:24px;">Shopping Bag (${totalItems})</h3>
+          <button class="icon-btn" onclick="closeCartDrawer()">✕</button>
+        </div>
+
+        <div class="offer-meter">
+          ${needed === 0
+            ? `<strong style="color:var(--success);">🎉 Unlocked! You get FREE Delivery on this order.</strong>`
+            : `Add <strong>${needed} more kurti</strong> to unlock <strong>FREE Delivery</strong> (Save ₹${STORE_CONFIG.singleItemShipping})`}
+          <div class="meter-track"><div class="meter-fill" style="width:${progressPct}%"></div></div>
+        </div>
+
+        ${state.cart.length === 0 ? `
+          <div style="text-align:center; padding:34px 10px;">
+            <p style="color:var(--muted); margin-bottom:14px;">Your shopping bag is currently empty.</p>
+            <button class="cta-primary" onclick="closeCartDrawer(); navigate('kurtis')">Explore Kurtis</button>
+          </div>
+        ` : `
+          <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:16px;">
+            ${state.cart.map(item => `
+              <div style="display:flex; gap:12px; padding:10px; border:1px solid var(--border); border-radius:12px; background:var(--bg);">
+                <img src="${item.image}" alt="${item.name}" style="width:62px; height:80px; object-fit:contain; background:#fff; border-radius:8px; padding:4px;" />
+                <div style="flex:1;">
+                  <div style="font-weight:600; font-size:13.5px; line-height:1.3;">${item.name}</div>
+                  <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Size: ${item.size} • ${item.color}</div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                    <span style="font-weight:700; font-size:14px;">₹${item.price * item.qty}</span>
+                    <div style="display:flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--border); border-radius:99px; padding:2px 8px;">
+                      <button onclick="updateCartQty('${item.key}', -1)" style="font-weight:700; padding:2px 4px;">−</button>
+                      <span style="font-size:12.5px; font-weight:600;">${item.qty}</span>
+                      <button onclick="updateCartQty('${item.key}', 1)" style="font-weight:700; padding:2px 4px;">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div style="border-top:1px solid var(--border); padding-top:12px; font-size:13.5px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <span style="color:var(--muted);">Subtotal</span>
+              <strong>₹${subtotal}</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+              <span style="color:var(--muted);">Delivery Charge</span>
+              <strong style="color:${shipping === 0 ? 'var(--success)' : 'inherit'}">${shipping === 0 ? 'FREE (₹0)' : '₹' + shipping}</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:16px; border-top:1px dashed var(--border); padding-top:8px; margin-bottom:14px;">
+              <strong>Total Payable (Prepaid UPI)</strong>
+              <strong style="color:var(--accent);">₹${total}</strong>
+            </div>
+            <button class="cta-accent" onclick="closeCartDrawer(); navigate('checkout')">Proceed to Prepaid Checkout →</button>
+          </div>
+        `}
+      `;
+    }
+
+    // ==========================================
+    // HANGER RACK CONTROLS
+    // ==========================================
+    function getRackProducts() {
+      if (state.rackFilter === "bestselling") {
+        return PRODUCTS.filter(p => p.tag === "Best Selling");
+      }
+      if (state.rackFilter === "new") {
+        return PRODUCTS.filter(p => p.tag === "New Arrival");
+      }
+      return PRODUCTS;
+    }
+
+    function setRackFilter(filter) {
+      state.rackFilter = filter;
+      state.activeRackIndex = 0;
+      render();
+    }
+
+    function selectRackItem(index) {
+      const list = getRackProducts();
+      if (!list.length) return;
+      state.activeRackIndex = (index + list.length) % list.length;
+      render();
+      const activeEl = document.getElementById(`rack-slot-${state.activeRackIndex}`);
+      if (activeEl) {
+        activeEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    }
+
+    // ==========================================
+    // PRODUCT CARD COMPONENT
+    // ==========================================
+    function renderProductCard(p) {
+      const isWished = state.wishlist.includes(p.id);
+      return `
+        <div class="product-card">
+          <div class="card-media" onclick="navigate('product', '${p.id}')">
+            <span class="card-badge ${p.tag === 'New Arrival' ? 'new' : ''}">${p.tag}</span>
+            <button class="wish-btn ${isWished ? 'active' : ''}" onclick="event.stopPropagation(); toggleWishlist('${p.id}')" aria-label="Wishlist">
+              ${isWished ? '♥' : '♡'}
+            </button>
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-fabric">${p.fabric}</div>
+              <div class="card-title" onclick="navigate('product', '${p.id}')">${p.name}</div>
+            </div>
+            <div class="card-price-row">
+              <div>
+                <span class="price-now">₹${p.price}</span>
+                <span class="price-mrp">₹${p.mrp}</span>
+              </div>
+              <button class="quick-add" onclick="addToCart('${p.id}')">+ Add</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // PAGE VIEWS
+    // ==========================================
+    function renderHome() {
+      const rackItems = getRackProducts();
+      const activeProduct = rackItems[state.activeRackIndex] || rackItems[0];
+
+      return `
+        <section class="rack-hero">
+          <div class="rack-header">
+            <div class="rack-eyebrow">Curated Ethnic Wardrobe</div>
+            <h1 class="rack-title">Ladies Kurtis &amp; Tops Rack</h1>
+            <div class="filter-pills">
+              <button class="pill-btn ${state.rackFilter === 'all' ? 'active' : ''}" onclick="setRackFilter('all')">All (${PRODUCTS.length})</button>
+              <button class="pill-btn ${state.rackFilter === 'bestselling' ? 'active' : ''}" onclick="setRackFilter('bestselling')">Best Selling</button>
+              <button class="pill-btn ${state.rackFilter === 'new' ? 'active' : ''}" onclick="setRackFilter('new')">New Arrivals</button>
+            </div>
+          </div>
+
+          <div class="rack-stage">
+            <div class="rod-cap-left"></div>
+            <div class="steel-rod"></div>
+            <div class="rod-cap-right"></div>
+
+            <div class="hangers-track">
+              ${rackItems.map((p, idx) => `
+                <div id="rack-slot-${idx}" class="hanger-slot ${idx === state.activeRackIndex ? 'active' : ''}" onclick="selectRackItem(${idx})">
+                  <div class="garment-wrap">
+                    <img src="${p.image}" alt="${p.name}" />
+                  </div>
+                  <span class="slot-tag">${p.tag}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          ${activeProduct ? `
+            <div class="spotlight-bar">
+              <div class="spotlight-info">
+                <h3>${activeProduct.name}</h3>
+                <div class="spotlight-meta">${activeProduct.fabric} • Sizes: ${activeProduct.sizes.map(s => s.split(' ')[0]).join(', ')}</div>
+                <div class="spotlight-price">₹${activeProduct.price} <span class="price-mrp">₹${activeProduct.mrp}</span></div>
+              </div>
+              <div class="spotlight-controls">
+                <button class="arrow-circle" onclick="selectRackItem(${state.activeRackIndex - 1})" aria-label="Previous">‹</button>
+                <button class="arrow-circle" onclick="selectRackItem(${state.activeRackIndex + 1})" aria-label="Next">›</button>
+                <button class="cta-primary" onclick="navigate('product', '${activeProduct.id}')">See Details</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="marquee-bar">
+            <div class="marquee-inner">
+              NEW ARRIVALS DAILY &nbsp;•&nbsp; BEST SELLING KURTIS &amp; TOPS &nbsp;•&nbsp; BUY ANY 2 &amp; GET FREE DELIVERY &nbsp;•&nbsp; PREPAID UPI ONLY &nbsp;•&nbsp; MAACHAMUNDCREATION &nbsp;•&nbsp;
+              NEW ARRIVALS DAILY &nbsp;•&nbsp; BEST SELLING KURTIS &amp; TOPS &nbsp;•&nbsp; BUY ANY 2 &amp; GET FREE DELIVERY &nbsp;•&nbsp; PREPAID UPI ONLY &nbsp;•&nbsp; MAACHAMUNDCREATION &nbsp;•&nbsp;
+            </div>
+          </div>
+        </section>
+
+        <div class="container">
+          <div class="trust-grid">
+            <div class="trust-card">
+              <strong>Buy 2 Free Delivery</strong>
+              <span>₹60 for 1 item • ₹0 on 2+</span>
+            </div>
+            <div class="trust-card">
+              <strong>Prepaid UPI Checkout</strong>
+              <span>Instant WhatsApp receipt</span>
+            </div>
+            <div class="trust-card">
+              <strong>Easy Exchange</strong>
+              <span>Size / wrong item with video</span>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h2>Best Selling &amp; New Arrivals</h2>
+            <button class="link-subtle" onclick="navigate('collections')">View All →</button>
+          </div>
+          <div class="product-grid">
+            ${PRODUCTS.map(renderProductCard).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCollectionPage(mode) {
+      let title = "All Collections";
+      let items = [...PRODUCTS];
+      if (mode === "kurtis") title = "Kurtis Category";
+      if (mode === "bestselling") {
+        title = "Best Selling Kurtis";
+        items = items.filter(p => p.tag === "Best Selling");
+      }
+      if (mode === "newarrivals") {
+        title = "New Arrivals";
+        items = items.filter(p => p.tag === "New Arrival");
+      }
+
+      if (state.sizeFilter !== "ALL") {
+        items = items.filter(p => p.sizes.some(s => s.startsWith(state.sizeFilter)));
+      }
+      if (state.sortBy === "low") items.sort((a, b) => a.price - b.price);
+      if (state.sortBy === "high") items.sort((a, b) => b.price - a.price);
+
+      return `
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="rack-eyebrow">Maachamundcreation</div>
+              <h2>${title}</h2>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <select class="form-select" style="padding:7px 10px; font-size:12.5px;" onchange="state.sizeFilter=this.value; render();">
+                <option value="ALL" ${state.sizeFilter==='ALL'?'selected':''}>All Sizes</option>
+                <option value="S" ${state.sizeFilter==='S'?'selected':''}>Size S</option>
+                <option value="M" ${state.sizeFilter==='M'?'selected':''}>Size M</option>
+                <option value="L" ${state.sizeFilter==='L'?'selected':''}>Size L</option>
+                <option value="XL" ${state.sizeFilter==='XL'?'selected':''}>Size XL</option>
+                <option value="XXL" ${state.sizeFilter==='XXL'?'selected':''}>Size XXL</option>
+              </select>
+              <select class="form-select" style="padding:7px 10px; font-size:12.5px;" onchange="state.sortBy=this.value; render();">
+                <option value="featured" ${state.sortBy==='featured'?'selected':''}>Featured</option>
+                <option value="low" ${state.sortBy==='low'?'selected':''}>Price: Low to High</option>
+                <option value="high" ${state.sortBy==='high'?'selected':''}>Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="product-grid">
+            ${items.map(renderProductCard).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTopsPage() {
+      const waText = encodeURIComponent("Hi Maachamundcreation! Please notify me when your Ladies Tops collection launches.");
+      return `
+        <div class="container">
+          <div class="panel-card" style="text-align:center; padding:42px 20px;">
+            <div class="rack-eyebrow">Upcoming Drop</div>
+            <h2 style="font-size:32px; margin:6px 0 10px;">Ladies Tops Collection — Dropping Soon</h2>
+            <p style="color:var(--muted); max-width:480px; margin:0 auto 20px; font-size:14px;">
+              We are curating fresh dailywear &amp; officewear cotton and rayon ladies tops. Tap below to get early-access photos on WhatsApp before public release.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+              <a href="https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${waText}" target="_blank" class="cta-primary">Notify Me on WhatsApp</a>
+              <button class="cta-outline" onclick="navigate('kurtis')">Shop Kurtis Meanwhile</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProductDetail() {
+      const p = PRODUCTS.find(x => x.id === state.selectedProductId) || PRODUCTS[0];
+      if (!state.selectedSize || !p.sizes.includes(state.selectedSize)) {
+        state.selectedSize = p.sizes[1] || p.sizes[0];
+      }
+      if (!state.selectedColor || !p.colors.includes(state.selectedColor)) {
+        state.selectedColor = p.colors[0];
+      }
+      const isWished = state.wishlist.includes(p.id);
+
+      return `
+        <div class="container">
+          <button onclick="navigate('home')" style="font-size:13px; color:var(--muted); margin-bottom:14px; font-weight:500;">← Back to Hanger Rack</button>
+
+          <div class="pdp-wrap">
+            <div class="pdp-image-box">
+              <span class="card-badge ${p.tag === 'New Arrival' ? 'new' : ''}">${p.tag}</span>
+              <img src="${p.image}" alt="${p.name}" />
+            </div>
+
+            <div>
+              <div class="card-fabric">${p.fabric}</div>
+              <h1 style="font-size:32px; line-height:1.15; margin:4px 0 10px;">${p.name}</h1>
+
+              <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:14px;">
+                <span style="font-size:24px; font-weight:700; color:var(--accent);">₹${p.price}</span>
+                <span style="font-size:15px; color:var(--muted); text-decoration:line-through;">₹${p.mrp}</span>
+                <span style="font-size:12px; font-weight:600; color:var(--success); background:#E9F7F0; padding:3px 8px; border-radius:6px;">
+                  Save ₹${p.mrp - p.price}
+                </span>
+              </div>
+
+              <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px;">${p.description}</p>
+
+              <div style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px; font-size:12.5px; margin-bottom:16px;">
+                <strong>Set Includes:</strong> ${p.setIncludes}
+              </div>
+
+              <!-- Color Selection -->
+              <div style="margin-bottom:14px;">
+                <div style="font-size:12px; font-weight:600; color:var(--muted); margin-bottom:7px;">Available Colour(s):</div>
+                <div style="display:flex; flex-wrap:wrap; gap:7px;">
+                  ${p.colors.map(c => `
+                    <button class="color-chip ${state.selectedColor === c ? 'active' : ''}" onclick="state.selectedColor='${c}'; render();">${c}</button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <!-- Size Selection -->
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:12px; font-weight:600; color:var(--muted);">Select Size:</span>
+                  <button class="link-subtle" onclick="openSizeModal()">Size Chart</button>
+                </div>
+                <div class="size-grid">
+                  ${p.sizes.map(s => `
+                    <button class="size-chip ${state.selectedSize === s ? 'active' : ''}" onclick="state.selectedSize='${s}'; render();">${s}</button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; margin-bottom:16px;">
+                <button class="cta-accent" style="flex:1;" onclick="addToCart('${p.id}', '${state.selectedSize}', '${state.selectedColor}')">
+                  Add to Bag — ₹${p.price}
+                </button>
+                <button class="cta-outline" onclick="toggleWishlist('${p.id}')" style="padding:12px 15px;">
+                  ${isWished ? '♥ Saved' : '♡ Save'}
+                </button>
+              </div>
+
+              <div style="font-size:12px; color:var(--muted); line-height:1.7; border-top:1px solid var(--border); padding-top:12px;">
+                <div>• <strong>Offer:</strong> Buy any 2 Kurtis &amp; get FREE Delivery (₹60 on single item).</div>
+                <div>• <strong>Payment:</strong> Prepaid UPI Only (Instant confirmation).</div>
+                <div>• <strong>Exchange:</strong> Only Exchange for size or wrong/damaged product (360° unboxing video required).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSearchPage() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const results = q
+        ? PRODUCTS.filter(p =>
+            p.name.toLowerCase().includes(q) ||
+            p.fabric.toLowerCase().includes(q) ||
+            p.colors.some(c => c.toLowerCase().includes(q)) ||
+            p.tag.toLowerCase().includes(q)
+          )
+        : PRODUCTS;
+
+      return `
+        <div class="container">
+          <h2 style="font-size:28px; margin-bottom:12px;">Search Catalogue</h2>
+          <input
+            type="search"
+            class="form-input"
+            placeholder="Search by kurti name, Mul Chanderi, Bamboo Cotton, wine, purple..."
+            value="${state.searchQuery}"
+            oninput="state.searchQuery=this.value; render();"
+            style="margin-bottom:20px; background:#fff;"
+          />
+          <div style="font-size:12.5px; color:var(--muted); margin-bottom:14px;">Showing ${results.length} product(s)</div>
+          <div class="product-grid">
+            ${results.map(renderProductCard).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWishlistPage() {
+      const items = PRODUCTS.filter(p => state.wishlist.includes(p.id));
+      return `
+        <div class="container">
+          <h2 style="font-size:28px; margin-bottom:16px;">My Wishlist (${items.length})</h2>
+          ${items.length === 0 ? `
+            <div class="panel-card" style="text-align:center; padding:36px 16px;">
+              <p style="color:var(--muted); margin-bottom:14px;">No items saved in your wishlist yet.</p>
+              <button class="cta-primary" onclick="navigate('collections')">Browse Collections</button>
+            </div>
+          ` : `
+            <div class="product-grid">
+              ${items.map(renderProductCard).join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderCheckoutPage() {
+      const { totalItems, subtotal, shipping, total } = getCartTotals();
+      if (state.cart.length === 0) {
+        return `
+          <div class="container">
+            <div class="panel-card" style="text-align:center; padding:40px 16px;">
+              <h2>Your Bag is Empty</h2>
+              <p style="color:var(--muted); margin:8px 0 16px;">Add at least 1 kurti set to proceed to Prepaid UPI checkout.</p>
+              <button class="cta-primary" onclick="navigate('kurtis')">Shop Kurtis</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const u = state.user || {};
+      return `
+        <div class="container">
+          <h2 style="font-size:30px; margin-bottom:16px;">Prepaid UPI Checkout</h2>
+
+          <div class="grid-2">
+            <div class="panel-card">
+              <h3 style="font-size:22px; margin-bottom:12px;">1. Delivery Address</h3>
+              <form id="checkoutForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                  <label>Full Name *</label>
+                  <input required class="form-input" id="coName" value="${u.name || ''}" placeholder="Enter your full name" />
+                </div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label>WhatsApp / Mobile Number *</label>
+                    <input required type="tel" class="form-input" id="coPhone" value="${u.phone || ''}" placeholder="10-digit mobile number" />
+                  </div>
+                  <div class="form-group">
+                    <label>Email (Optional)</label>
+                    <input type="email" class="form-input" id="coEmail" value="${u.email || ''}" placeholder="you@example.com" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Complete House / Street / Landmark Address *</label>
+                  <textarea required rows="2" class="form-textarea" id="coAddress" placeholder="House no, Society, Area, Landmark">${u.address || ''}</textarea>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label>City &amp; State *</label>
+                    <input required class="form-input" id="coCity" value="${u.city || ''}" placeholder="e.g. Ahmedabad, Gujarat" />
+                  </div>
+                  <div class="form-group">
+                    <label>Pincode *</label>
+                    <input required class="form-input" id="coPin" value="${u.pin || ''}" placeholder="6-digit Pincode" />
+                  </div>
+                </div>
+
+                <div style="background:#FDF8F0; border:1px solid #E6D5B8; border-radius:12px; padding:14px; margin:14px 0;">
+                  <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--accent); letter-spacing:0.06em;">2. Prepaid UPI Payment</div>
+                  <p style="font-size:12.5px; color:var(--muted); margin:4px 0 10px;">
+                    Pay <strong>₹${total}</strong> via GPay / PhonePe / Paytm to our UPI ID below, then tap <strong>Place Order on WhatsApp</strong> and attach your payment screenshot.
+                  </p>
+                  <div style="display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid var(--border); padding:9px 12px; border-radius:8px; margin-bottom:10px;">
+                    <strong style="font-size:13.5px;">${STORE_CONFIG.upiId}</strong>
+                    <button type="button" class="quick-add" onclick="navigator.clipboard?.writeText('${STORE_CONFIG.upiId}'); showToast('UPI ID Copied!')">Copy UPI</button>
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label>UPI Transaction / UTR Reference (Optional)</label>
+                    <input class="form-input" id="coUtr" placeholder="12-digit UTR number if already paid" />
+                  </div>
+                </div>
+
+                <button type="submit" class="cta-accent">Place Order on WhatsApp — ₹${total}</button>
+              </form>
+            </div>
+
+            <div>
+              <div class="panel-card">
+                <h3 style="font-size:22px; margin-bottom:12px;">Order Summary (${totalItems} Item${totalItems>1?'s':''})</h3>
+                ${state.cart.map(item => `
+                  <div style="display:flex; justify-content:space-between; font-size:13px; padding:8px 0; border-bottom:1px solid var(--border);">
+                    <div>
+                      <strong>${item.name}</strong>
+                      <div style="color:var(--muted); font-size:11.5px;">${item.size} • ${item.color} × ${item.qty}</div>
+                    </div>
+                    <strong>₹${item.price * item.qty}</strong>
+                  </div>
+                `).join("")}
+                <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-top:12px;">
+                  <span style="color:var(--muted);">Subtotal</span>
+                  <span>₹${subtotal}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-top:6px;">
+                  <span style="color:var(--muted);">Delivery (${totalItems >= 2 ? 'Buy 2 Offer' : '1 Item'})</span>
+                  <span style="color:${shipping===0?'var(--success)':'inherit'}; font-weight:600;">${shipping === 0 ? 'FREE (₹0)' : '₹' + shipping}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:17px; font-weight:700; border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
+                  <span>Grand Total</span>
+                  <span style="color:var(--accent);">₹${total}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById("coName").value.trim();
+      const phone = document.getElementById("coPhone").value.trim();
+      const email = document.getElementById("coEmail").value.trim();
+      const address = document.getElementById("coAddress").value.trim();
+      const city = document.getElementById("coCity").value.trim();
+      const pin = document.getElementById("coPin").value.trim();
+      const utr = document.getElementById("coUtr").value.trim();
+
+      const { totalItems, subtotal, shipping, total } = getCartTotals();
+      const orderId = "MCC-" + Math.floor(1000 + Math.random() * 9000);
+      const dateStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+      state.user = { name, phone, email, address, city, pin };
+      const orderObj = {
+        orderId,
+        date: dateStr,
+        status: "Prepaid Verification Pending",
+        items: [...state.cart],
+        subtotal,
+        shipping,
+        total,
+        customer: state.user,
+        utr
+      };
+      state.orders.unshift(orderObj);
+      state.cart = [];
+      saveState();
+
+      const itemLines = orderObj.items.map((it, i) => `${i + 1}. ${it.name} (${it.size}, ${it.color}) x${it.qty} = ₹${it.price * it.qty}`).join("\n");
+      const msg = `*NEW ORDER — MAACHAMUNDCREATION*\n` +
+        `Order ID: *${orderId}*\n` +
+        `Date: ${dateStr}\n\n` +
+        `*Items:*\n${itemLines}\n\n` +
+        `Delivery: ${shipping === 0 ? 'FREE (Buy 2 Offer)' : '₹' + shipping}\n` +
+        `*Total Paid (Prepaid UPI): ₹${total}*\n` +
+        `${utr ? 'UPI Ref/UTR: ' + utr + '\n' : ''}\n` +
+        `*Customer Details:*\n` +
+        `Name: ${name}\nPhone: ${phone}\nAddress: ${address}, ${city} - ${pin}\n\n` +
+        `_(Attaching UPI payment screenshot below)_`;
+
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+      showToast(`Order ${orderId} Created!`);
+      navigate("tracking");
+    }
+
+    function renderAccountPage() {
+      const u = state.user || {};
+      return `
+        <div class="container">
+          <div class="section-head">
+            <h2>My Account &amp; Quick Profile</h2>
+            <button class="link-subtle" onclick="navigate('tracking')">Order History (${state.orders.length}) →</button>
+          </div>
+          <div class="panel-card" style="max-width:560px;">
+            <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+              Save your details once on this device for instant 1-tap checkout without passwords.
+            </p>
+            <form onsubmit="saveAccountProfile(event)">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input required class="form-input" id="accName" value="${u.name || ''}" />
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Mobile / WhatsApp Number</label>
+                  <input required class="form-input" id="accPhone" value="${u.phone || ''}" />
+                </div>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="email" class="form-input" id="accEmail" value="${u.email || ''}" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Saved Delivery Address</label>
+                <textarea rows="2" class="form-textarea" id="accAddress">${u.address || ''}</textarea>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>City &amp; State</label>
+                  <input class="form-input" id="accCity" value="${u.city || ''}" />
+                </div>
+                <div class="form-group">
+                  <label>Pincode</label>
+                  <input class="form-input" id="accPin" value="${u.pin || ''}" />
+                </div>
+              </div>
+              <button type="submit" class="cta-primary">Save Profile</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveAccountProfile(e) {
+      e.preventDefault();
+      state.user = {
+        name: document.getElementById("accName").value.trim(),
+        phone: document.getElementById("accPhone").value.trim(),
+        email: document.getElementById("accEmail").value.trim(),
+        address: document.getElementById("accAddress").value.trim(),
+        city: document.getElementById("accCity").value.trim(),
+        pin: document.getElementById("accPin").value.trim()
+      };
+      saveState();
+      showToast("Profile Saved!");
+    }
+
+    function renderTrackingPage() {
+      return `
+        <div class="container">
+          <h2 style="font-size:30px; margin-bottom:14px;">Order History &amp; Tracking</h2>
+
+          <div class="panel-card" style="max-width:560px;">
+            <h3 style="font-size:21px; margin-bottom:8px;">Track Your Parcel</h3>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">Enter your Order ID (e.g. MCC-1024) to request live courier tracking link via WhatsApp.</p>
+            <div style="display:flex; gap:8px;">
+              <input class="form-input" id="trackInput" placeholder="Enter Order ID (MCC-XXXX)" />
+              <button class="cta-primary" onclick="trackOnWhatsapp()">Track</button>
+            </div>
+          </div>
+
+          <h3 style="font-size:24px; margin:22px 0 12px;">Your Recent Orders (${state.orders.length})</h3>
+          ${state.orders.length === 0 ? `
+            <div class="panel-card">
+              <p style="color:var(--muted); font-size:13.5px;">No orders placed from this browser yet.</p>
+            </div>
+          ` : state.orders.map(o => `
+            <div class="panel-card">
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
+                <div>
+                  <strong style="font-size:15px;">Order #${o.orderId}</strong>
+                  <span style="font-size:12px; color:var(--muted); margin-left:8px;">${o.date}</span>
+                </div>
+                <span style="font-size:11.5px; font-weight:600; background:#FDF3E7; color:#9A5B13; padding:4px 10px; border-radius:99px;">${o.status}</span>
+              </div>
+              ${o.items.map(it => `<div style="font-size:13px; margin-bottom:4px;">• ${it.name} (${it.size}) × ${it.qty} — ₹${it.price * it.qty}</div>`).join("")}
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
+                <strong>Total Paid: ₹${o.total}</strong>
+                <button class="quick-add" onclick="document.getElementById('trackInput').value='${o.orderId}'; trackOnWhatsapp();">Ask Status on WhatsApp</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function trackOnWhatsapp() {
+      const id = (document.getElementById("trackInput")?.value || "").trim() || "my recent order";
+      const txt = encodeURIComponent(`Hi Maachamundcreation! Please share the live tracking status for Order ID: ${id}`);
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${txt}`, "_blank");
+    }
+
+    function renderAboutPage() {
+      return `
+        <div class="container">
+          <div class="panel-card" style="max-width:760px;">
+            <div class="rack-eyebrow">Our Story</div>
+            <h1 style="font-size:34px; margin:4px 0 12px;">About Maachamundcreation</h1>
+            <p style="font-size:14.5px; color:var(--muted); margin-bottom:12px;">
+              <strong>Maachamundcreation</strong> is dedicated to bringing comfortable, graceful, and thoughtfully detailed Indian ethnic wear directly to your wardrobe. From breathable <strong>Mul Chanderi</strong> festive sets to everyday <strong>Bamboo Cotton</strong> and pure cotton kurtis, every piece is handpicked for fabric softness, clean embroidery, and flattering fits across sizes S to XXL.
+            </p>
+            <p style="font-size:14.5px; color:var(--muted);">
+              By keeping our boutique direct-to-customer without middlemen, we offer honest prices, transparent Prepaid UPI ordering, and personal WhatsApp support for sizing and styling help.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderContactPage() {
+      const faqs = [
+        ["How do I place an order?", "Select your kurti size, add it to your bag, complete Prepaid UPI payment on the checkout screen, and send your order slip + payment screenshot on WhatsApp for instant confirmation."],
+        ["What is the delivery charge and timeline?", "Buy any 2 or more kurtis to enjoy 100% FREE delivery. For a single kurti order, a flat ₹60 shipping fee applies. Orders are delivered within 4–7 business days."],
+        ["Do you offer Cash on Delivery (COD)?", "Currently we accept Prepaid UPI payments only (GPay, PhonePe, Paytm, BHIM) to keep product prices low and prevent fake transit returns."],
+        ["What is your Exchange Policy?", "We offer Only Exchange (no cash refunds) strictly if there is a size issue or if you receive a wrong/damaged product. A clear, uncut 360° parcel unboxing video from opening the sealed package is mandatory for any exchange request."]
+      ];
+
+      return `
+        <div class="container">
+          <div class="grid-2">
+            <div class="panel-card">
+              <div class="rack-eyebrow">Support Desk</div>
+              <h2 style="font-size:30px; margin:4px 0 10px;">Contact Us</h2>
+              <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px;">Need help with kurti measurements, fabric details, or an existing order? Reach us directly:</p>
+              <div style="font-size:13.5px; line-height:2; margin-bottom:16px;">
+                <div><strong>Brand:</strong> Maachamundcreation</div>
+                <div><strong>Email:</strong> ${STORE_CONFIG.supportEmail}</div>
+                <div><strong>Support Hours:</strong> Mon – Sat, 10:00 AM – 7:00 PM IST</div>
+              </div>
+              <a href="https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent('Hi Maachamundcreation! I have a query.')}" target="_blank" class="cta-accent">Chat on WhatsApp</a>
+            </div>
+
+            <div class="panel-card">
+              <h2 style="font-size:28px; margin-bottom:10px;">Frequently Asked Questions</h2>
+              ${faqs.map(([q, a]) => `
+                <div class="faq-item">
+                  <div class="faq-q">${q}</div>
+                  <div class="faq-a">${a}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLegalPage(type) {
+      if (type === "shipping") {
+        return `
+          <div class="container">
+            <div class="panel-card" style="max-width:780px;">
+              <h1 style="font-size:32px; margin-bottom:12px;">Shipping &amp; Delivery Policy</h1>
+              <p style="font-size:14px; color:var(--muted); margin-bottom:10px;">• <strong>Order Processing:</strong> All verified Prepaid UPI orders are packed and dispatched within 24–48 working hours.</p>
+              <p style="font-size:14px; color:var(--muted); margin-bottom:10px;">• <strong>Delivery Timeline:</strong> Standard delivery takes <strong>4–7 business days</strong> across India depending on your pincode.</p>
+              <p style="font-size:14px; color:var(--muted);">• <strong>Shipping Charges:</strong> Enjoy <strong>FREE Delivery</strong> when you purchase 2 or more items in a single order. A standard shipping charge of ₹60 applies to single-item orders.</p>
+            </div>
+          </div>
+        `;
+      }
+      if (type === "returns") {
+        return `
+          <div class="container">
+            <div class="panel-card" style="max-width:780px;">
+              <h1 style="font-size:32px; margin-bottom:12px;">Return &amp; Exchange Policy</h1>
+              <p style="font-size:14px; color:var(--muted); margin-bottom:10px;">• <strong>Only Exchange Policy:</strong> Maachamundcreation follows a strict <strong>Only Exchange</strong> policy. Cash or bank refunds are not available once an order is dispatched.</p>
+              <p style="font-size:14px; color:var(--muted); margin-bottom:10px;">• <strong>Eligible Reasons:</strong> Exchanges are accepted only for <strong>size issues</strong> or if a <strong>wrong/damaged product</strong> is delivered.</p>
+              <p style="font-size:14px; color:var(--muted); margin-bottom:10px;">• <strong>Mandatory Unboxing Video:</strong> You must record a continuous, unedited 360° video while opening the sealed parcel showing the shipping label clearly. Requests without an unboxing video cannot be processed.</p>
+              <p style="font-size:14px; color:var(--muted);">• <strong>Condition:</strong> Exchange requests must be raised on WhatsApp within 48 hours of delivery with original tags and unused condition.</p>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="container">
+          <div class="panel-card" style="max-width:780px;">
+            <h1 style="font-size:32px; margin-bottom:12px;">Privacy Policy &amp; Terms of Service</h1>
+            <p style="font-size:14px; color:var(--muted); margin-bottom:10px;">• <strong>Customer Information:</strong> Your name, phone number, email, and delivery address are used strictly to process and ship your Maachamundcreation orders. We never sell or share customer data with third-party marketers.</p>
+            <p style="font-size:14px; color:var(--muted); margin-bottom:10px;">• <strong>Product Colours:</strong> Minor 5–8% colour variation may occur due to studio photography lighting and mobile screen settings.</p>
+            <p style="font-size:14px; color:var(--muted);">• <strong>Prepaid Orders:</strong> Orders are confirmed only after UPI payment verification.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // MAIN RENDER ROUTER
+    // ==========================================
+    function render() {
+      const root = document.getElementById("appRoot");
+      if (!root) return;
+      updateBadges();
+
+      switch (state.route) {
+        case "home": root.innerHTML = renderHome(); break;
+        case "collections": root.innerHTML = renderCollectionPage("all"); break;
+        case "kurtis": root.innerHTML = renderCollectionPage("kurtis"); break;
+        case "bestselling": root.innerHTML = renderCollectionPage("bestselling"); break;
+        case "newarrivals": root.innerHTML = renderCollectionPage("newarrivals"); break;
+        case "tops": root.innerHTML = renderTopsPage(); break;
+        case "product": root.innerHTML = renderProductDetail(); break;
+        case "search": root.innerHTML = renderSearchPage(); break;
+        case "wishlist": root.innerHTML = renderWishlistPage(); break;
+        case "checkout": root.innerHTML = renderCheckoutPage(); break;
+        case "account": root.innerHTML = renderAccountPage(); break;
+        case "tracking": root.innerHTML = renderTrackingPage(); break;
+        case "about": root.innerHTML = renderAboutPage(); break;
+        case "contact": root.innerHTML = renderContactPage(); break;
+        case "shipping": root.innerHTML = renderLegalPage("shipping"); break;
+        case "returns": root.innerHTML = renderLegalPage("returns"); break;
+        case "privacy": root.innerHTML = renderLegalPage("privacy"); break;
+        default: root.innerHTML = renderHome();
+      }
+    }
+
+    // Boot App
+    render();
+  </script>
+</body>
+</html>
