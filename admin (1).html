@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Maachamundcreation — Owner Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFEA;
+      --ink: #1B1918;
+      --muted: #6B6560;
+      --border: #E5DFD7;
+      --accent: #6E1E32;
+      --accent-dark: #4F1322;
+      --gold: #B08D57;
+      --success: #1E6F50;
+      --danger: #B42318;
+      --shadow-sm: 0 2px 10px rgba(27, 25, 24, 0.05);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 44px;
+    }
+
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    button, a { font-family: inherit; cursor: pointer; border: none; background: none; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 245, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topbar-left { min-width: 0; flex: 1; }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (min-width: 480px) { .brand-title { font-size: 20px; letter-spacing: 0.09em; } }
+
+    .topbar-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+    .container { max-width: 920px; margin: 0 auto; padding: 16px 12px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-sm {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-sm.danger { color: var(--danger); border-color: #FECDCA; background: #FEF3F2; }
+
+    .prod-row {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      padding: 11px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--surface);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prod-thumb {
+      width: 64px;
+      height: 82px;
+      object-fit: contain;
+      background: radial-gradient(circle at 50% 40%, #FFFFFF 0%, #F3EEE6 100%);
+      border-radius: 9px;
+      padding: 4px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .stock-badge { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #E9F7F0; color: var(--success); }
+    .stock-badge.low { background: #FEF3C7; color: #92400E; }
+    .stock-badge.out { background: #FEE4E2; color: var(--danger); }
+
+    .status-box {
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      border: 1px solid #C7D7FE;
+      background: #EEF4FF;
+      color: #1E3A8A;
+    }
+    .status-box.connected { border-color: #ABEFC6; background: #ECFDF3; color: #065F46; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--ink);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 200;
+      transition: transform 0.25s ease;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="eyebrow">Owner Control Panel</div>
+        <div class="brand-title">Maachamundcreation</div>
+      </div>
+      <div class="topbar-actions">
+        <a href="./" target="_blank" class="btn-sm">Live Site ↗</a>
+        <button class="btn-sm danger" id="lockBtn" onclick="lockPanel()" style="display:none;">Lock</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="adminRoot"></main>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const REPO_OWNER = "Maachamundcreation";
+    const REPO_NAME  = "Maachamundcreation.github.io";
+    const BRANCH     = "main";
+
+    const DEFAULT_SETTINGS = {
+      brandName: "MAACHAMUNDCREATION",
+      topBanner: "Buy Any 2 Kurtis & Get FREE Delivery • Prepaid UPI Only",
+      rackEyebrow: "Curated Ethnic Wardrobe",
+      rackHeading: "Ladies Kurtis & Tops Rack",
+      marqueeText: "LADIES KURTIS & TOPS • BUY ANY 2 & GET FREE DELIVERY • PREPAID UPI ONLY • MAACHAMUNDCREATION",
+      whatsappNumber: "919999999999",
+      upiId: "maachamundcreation@upi",
+      supportEmail: "maachamundcreation@gmail.com",
+      singleItemShipping: 60,
+      freeShippingMinItems: 2,
+      deliveryDays: "4–7 Business Days",
+      aboutText: "Maachamundcreation is dedicated to bringing comfortable, graceful, and thoughtfully detailed Indian ethnic wear directly to your wardrobe. From breathable Mul Chanderi festive sets to everyday Bamboo Cotton and pure cotton kurtis, every piece is handpicked for fabric softness, clean embroidery, and flattering fits across sizes S to XXL."
+    };
+
+    const INITIAL_PRODUCTS = [
+      {
+        id: "charvi-wine-set",
+        name: "Charvi 3-Piece Mul Chanderi Kurti Set",
+        category: "kurtis",
+        price: 899,
+        mrp: 1399,
+        stock: 15,
+        image: "silk_wine.png",
+        fabric: "Premium Mul Chanderi",
+        setIncludes: "Embroidered Kurti + Palazzo Pant + Sheer Buti Dupatta",
+        sizes: ["S (36)", "M (38)", "L (40)", "XL (42)", "XXL (44)"],
+        colors: ["Wine (Shown)", "Red", "Yellow", "Maroon", "Blue", "Olive"],
+        description: "Rich wine Mul Chanderi straight kurti adorned with a U-shaped zari & thread neckline placket, embroidered cuffs, and vertical floral vine work along the hem. Paired with matching wide-leg palazzo pants and a gold-buti sheer dupatta."
+      },
+      {
+        id: "panihari-teal-set",
+        name: "Panihari 2-Piece Cotton Kurti & Palazzo Set",
+        category: "kurtis",
+        price: 749,
+        mrp: 1199,
+        stock: 12,
+        image: "co-ord_navy.png",
+        fabric: "Pure Breathable Cotton",
+        setIncludes: "Embroidered Straight Kurti + Matching Wide Palazzo",
+        sizes: ["S (36)", "M (38)", "L (40)", "XL (42)", "XXL (44)"],
+        colors: ["Deep Teal Blue"],
+        description: "Comfortable all-day deep teal cotton kurti featuring an intricate Rajasthani Panihari chest motif and delicate coral-pink scattered micro-butis. Paired with matching straight wide-leg palazzo pants."
+      },
+      {
+        id: "purvi-purple-set",
+        name: "Purvi Purple 3-Piece Bamboo Cotton Set",
+        category: "kurtis",
+        price: 949,
+        mrp: 1499,
+        stock: 10,
+        image: "bamboo_cotton_purple.png",
+        fabric: "Soft Bamboo Cotton (With Pocket)",
+        setIncludes: "Yoke Embroidered Kurti (With Pocket) + Straight Pant + Printed Dupatta",
+        sizes: ["M (38)", "L (40)", "XL (42)", "XXL (44)"],
+        colors: ["Plum Purple"],
+        description: "Elegant plum purple Bamboo Cotton 3-piece suit featuring a framed ivory-and-gold floral yoke embroidery, functional side pocket, matching narrow straight pants, and an ethnic block-printed dupatta."
+      },
+      {
+        id: "purvi-rust-set",
+        name: "Purvi Rust 3-Piece Bamboo Cotton Set",
+        category: "kurtis",
+        price: 949,
+        mrp: 1499,
+        stock: 10,
+        image: "bamboo_cotton_rust.png",
+        fabric: "Soft Bamboo Cotton",
+        setIncludes: "Lotus Yoke Kurti + Straight Pant + Ikat Printed Dupatta",
+        sizes: ["M (38)", "L (40)", "XL (42)", "XXL (44)"],
+        colors: ["Warm Rust Terracotta"],
+        description: "Warm terracotta rust Bamboo Cotton 3-piece kurti set detailed with an ornate ivory-gold lotus motif on the scoop-neck yoke, tailored straight pants, and a bold geometric ikat-inspired printed dupatta."
+      }
+    ];
+
+    let state = {
+      unlocked: sessionStorage.getItem("mcc_separate_admin_ok") === "1",
+      tab: "products",
+      editingId: null,
+      products: JSON.parse(localStorage.getItem("mcc_admin_products") || "null") || JSON.parse(JSON.stringify(INITIAL_PRODUCTS)),
+      settings: JSON.parse(localStorage.getItem("mcc_admin_settings") || "null") || { ...DEFAULT_SETTINGS },
+      ghToken: localStorage.getItem("mcc_gh_token") || "",
+      pendingImageBase64: "",
+      pendingImageFilename: "",
+      pendingImagePreview: "",
+      savingLive: false
+    };
+
+    function getAdminPin() { return localStorage.getItem("mcc_admin_pin") || "1234"; }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function saveLocalBackup() {
+      localStorage.setItem("mcc_admin_products", JSON.stringify(state.products));
+      localStorage.setItem("mcc_admin_settings", JSON.stringify(state.settings));
+    }
+
+    function makeAdminFallback(imgName) {
+      let col = "#6E1E32", acc = "#E5C17B", lbl = "Kurti Set";
+      const n = (imgName || "").toLowerCase();
+      if (n.includes("rust")) { col = "#B85038"; acc = "#F3D5A5"; lbl = "Rust Set"; }
+      else if (n.includes("purple")) { col = "#5E3A6E"; acc = "#E8C988"; lbl = "Purple Set"; }
+      else if (n.includes("navy") || n.includes("teal")) { col = "#165B6B"; acc = "#E6B85C"; lbl = "Teal Set"; }
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="260" viewBox="0 0 200 260">
+        <path d="M100 10 L52 34 L100 50 L148 34 Z" fill="#A67649"/>
+        <rect x="74" y="48" width="52" height="125" rx="6" fill="${col}"/>
+        <rect x="86" y="54" width="28" height="36" rx="4" fill="none" stroke="${acc}" stroke-width="2"/>
+        <rect x="80" y="173" width="16" height="72" fill="${col}" opacity="0.9"/>
+        <rect x="104" y="173" width="16" height="72" fill="${col}" opacity="0.9"/>
+        <text x="100" y="256" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6B6560">${lbl}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function resolveAdminImgUrl(imgPath) {
+      if (!imgPath) return makeAdminFallback("silk_wine.png");
+      if (imgPath.startsWith("data:") || imgPath.startsWith("http")) return imgPath;
+      return "./" + imgPath.replace(/^\.?\//, "");
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\n/g, ""));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function githubGetFile(path) {
+      const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}?ref=${BRANCH}&t=${Date.now()}`;
+      const headers = { "Accept": "application/vnd.github+json" };
+      if (state.ghToken) headers["Authorization"] = `Bearer ${state.ghToken}`;
+      const res = await fetch(url, { headers });
+      if (!res.ok) throw new Error(`GitHub read error (${res.status})`);
+      return await res.json();
+    }
+
+    async function githubPutFile(path, base64Content, commitMsg, sha) {
+      const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`;
+      const body = { message: commitMsg, content: base64Content, branch: BRANCH };
+      if (sha) body.sha = sha;
+      const res = await fetch(url, {
+        method: "PUT",
+        headers: {
+          "Accept": "application/vnd.github+json",
+          "Authorization": `Bearer ${state.ghToken}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.message || `GitHub save failed (${res.status})`);
+      }
+      return await res.json();
+    }
+
+    async function syncFromLiveStore(silent = false) {
+      try {
+        const res = await fetch("store-data.json?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.config) state.settings = { ...state.settings, ...data.config };
+          if (data && Array.isArray(data.products) && data.products.length > 0) {
+            state.products = data.products.map(p => ({ ...p, stock: p.stock !== undefined ? Number(p.stock) : 10 }));
+          }
+          saveLocalBackup();
+          if (!silent) showToast("Synced with Live Website!");
+          render();
+          return;
+        }
+      } catch (e) {}
+
+      if (state.ghToken) {
+        try {
+          const fileData = await githubGetFile("index.html");
+          const htmlText = base64ToUtf8(fileData.content);
+          const cfgMatch = htmlText.match(/let\s+STORE_CONFIG\s*=\s*(\{[\s\S]*?\});/);
+          if (cfgMatch) state.settings = { ...state.settings, ...(new Function("return " + cfgMatch[1]))() };
+          const prodMatch = htmlText.match(/let\s+PRODUCTS\s*=\s*(\[[\s\S]*?\]);/);
+          if (prodMatch) {
+            const parsedProds = (new Function("return " + prodMatch[1]))();
+            if (Array.isArray(parsedProds) && parsedProds.length > 0) state.products = parsedProds;
+          }
+          saveLocalBackup();
+          render();
+        } catch (err) {}
+      }
+    }
+
+    async function publishChangesToLiveWebsite(actionLabel = "Update store via Admin Panel") {
+      saveLocalBackup();
+      if (!state.ghToken) {
+        showToast("Saved on device! Connect GitHub Token for automatic live sync.");
+        state.tab = "connect";
+        render();
+        return;
+      }
+
+      state.savingLive = true;
+      render();
+
+      try {
+        // 1. Upload new phone image file if selected
+        if (state.pendingImageBase64 && state.pendingImageFilename) {
+          let existingImgSha = undefined;
+          try {
+            const existingImg = await githubGetFile(state.pendingImageFilename);
+            existingImgSha = existingImg.sha;
+          } catch (e) {}
+          await githubPutFile(
+            state.pendingImageFilename,
+            state.pendingImageBase64,
+            `Upload product image ${state.pendingImageFilename}`,
+            existingImgSha
+          );
+          state.pendingImageBase64 = "";
+          state.pendingImageFilename = "";
+        }
+
+        // 2. Write store-data.json directly so index.html loads it automatically for all users
+        const storePayload = {
+          updatedAt: new Date().toISOString(),
+          config: {
+            brandName: state.settings.brandName,
+            topBanner: state.settings.topBanner,
+            rackEyebrow: state.settings.rackEyebrow,
+            rackHeading: state.settings.rackHeading,
+            marqueeText: state.settings.marqueeText,
+            whatsappNumber: state.settings.whatsappNumber,
+            upiId: state.settings.upiId,
+            supportEmail: state.settings.supportEmail,
+            singleItemShipping: Number(state.settings.singleItemShipping),
+            freeShippingMinItems: Number(state.settings.freeShippingMinItems),
+            deliveryDays: state.settings.deliveryDays
+          },
+          products: state.products
+        };
+
+        let storeJsonSha = undefined;
+        try {
+          const existingStore = await githubGetFile("store-data.json");
+          storeJsonSha = existingStore.sha;
+        } catch (e) {}
+
+        await githubPutFile(
+          "store-data.json",
+          utf8ToBase64(JSON.stringify(storePayload, null, 2)),
+          actionLabel,
+          storeJsonSha
+        );
+
+        state.savingLive = false;
+        showToast("✅ Automatic Live Update Complete!");
+        render();
+      } catch (err) {
+        state.savingLive = false;
+        alert("GitHub Save Error: " + err.message);
+        render();
+      }
+    }
+
+    function handlePhoneImageSelect(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      const cleanBaseName = (file.name || "kurti_product")
+        .toLowerCase()
+        .replace(/\.[^.]+$/, "")
+        .replace(/[^a-z0-9_-]/g, "_") + ".png";
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const dataUrl = ev.target.result;
+        if (typeof dataUrl === "string" && dataUrl.startsWith("data:")) {
+          const parts = dataUrl.split(",");
+          if (parts[1]) {
+            state.pendingImageBase64 = parts[1];
+            state.pendingImageFilename = cleanBaseName;
+          }
+          state.pendingImagePreview = dataUrl;
+        }
+
+        const fnInput = document.getElementById("pImage");
+        if (fnInput) fnInput.value = cleanBaseName;
+
+        const prevImg = document.getElementById("pImgPreview");
+        if (prevImg) {
+          prevImg.onerror = null;
+          prevImg.src = dataUrl;
+        }
+
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const maxDim = 900;
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (w > maxDim || h > maxDim) {
+              const r = Math.min(maxDim / w, maxDim / h);
+              w = Math.max(1, Math.round(w * r));
+              h = Math.max(1, Math.round(h * r));
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d", { willReadFrequently: true });
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const data = imgData.data;
+            const isBg = (idx) => {
+              if (data[idx + 3] < 30) return true;
+              const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+              return (Math.max(r, g, b) - Math.min(r, g, b) <= 24) && (Math.min(r, g, b) >= 165);
+            };
+            const visited = new Uint8Array(w * h);
+            const stack = new Int32Array(w * h);
+            let sp = 0;
+            const push = (x, y) => {
+              if (x < 0 || x >= w || y < 0 || y >= h) return;
+              const p = y * w + x;
+              if (!visited[p] && isBg(p * 4)) { visited[p] = 1; stack[sp++] = p; }
+            };
+            for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+            for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+            while (sp > 0) {
+              const p = stack[--sp];
+              const x = p % w, y = (p - x) / w;
+              data[p * 4 + 3] = 0;
+              push(x - 1, y); push(x + 1, y); push(x, y - 1); push(x, y + 1);
+            }
+            ctx.putImageData(imgData, 0, 0);
+            const cleanedUrl = canvas.toDataURL("image/png");
+            state.pendingImageBase64 = cleanedUrl.split(",")[1];
+            state.pendingImagePreview = cleanedUrl;
+            if (prevImg) prevImg.src = cleanedUrl;
+          } catch (e) {}
+        };
+        img.src = dataUrl;
+
+        showToast("Photo ready: " + cleanBaseName);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function unlockPanel(e) {
+      e.preventDefault();
+      if ((document.getElementById("pinField")?.value || "").trim() === getAdminPin()) {
+        state.unlocked = true;
+        sessionStorage.setItem("mcc_separate_admin_ok", "1");
+        syncFromLiveStore(true);
+        render();
+      } else showToast("Wrong PIN (Default is 1234)");
+    }
+
+    function lockPanel() {
+      state.unlocked = false;
+      sessionStorage.removeItem("mcc_separate_admin_ok");
+      render();
+    }
+
+    function startAddProduct() {
+      state.editingId = null;
+      state.pendingImageBase64 = "";
+      state.pendingImageFilename = "";
+      state.pendingImagePreview = "";
+      state.tab = "add";
+      render();
+    }
+
+    function startEditProduct(id) {
+      state.editingId = id;
+      state.pendingImageBase64 = "";
+      state.pendingImageFilename = "";
+      state.pendingImagePreview = "";
+      state.tab = "add";
+      render();
+    }
+
+    async function handleSaveProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById("pName").value.trim();
+      const category = document.getElementById("pCategory").value;
+      const price = Number(document.getElementById("pPrice").value) || 0;
+      const mrp = Number(document.getElementById("pMrp").value) || price;
+      const stock = Math.max(0, Number(document.getElementById("pStock").value) || 0);
+      const fabric = document.getElementById("pFabric").value.trim() || "Premium Cotton";
+      const setIncludes = document.getElementById("pIncludes").value.trim() || "Kurti Set";
+      const image = document.getElementById("pImage").value.trim() || "silk_wine.png";
+      const sizes = document.getElementById("pSizes").value.split(",").map(s => s.trim()).filter(Boolean);
+      const colors = document.getElementById("pColors").value.split(",").map(c => c.trim()).filter(Boolean);
+      const description = document.getElementById("pDesc").value.trim();
+
+      const isEdit = Boolean(state.editingId);
+      if (isEdit) {
+        const idx = state.products.findIndex(x => x.id === state.editingId);
+        if (idx !== -1) state.products[idx] = { ...state.products[idx], name, category, price, mrp, stock, fabric, setIncludes, image, sizes: sizes.length ? sizes : ["M (38)", "L (40)", "XL (42)"], colors: colors.length ? colors : ["As Shown"], description };
+      } else {
+        const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Math.floor(100 + Math.random() * 900);
+        state.products.push({ id: slug, name, shortName: name.split(" ").slice(0, 3).join(" "), category, price, mrp, stock, image, fabric, setIncludes, sizes: sizes.length ? sizes : ["S (36)", "M (38)", "L (40)", "XL (42)", "XXL (44)"], colors: colors.length ? colors : ["As Shown"], description });
+      }
+
+      state.editingId = null;
+      state.tab = "products";
+      await publishChangesToLiveWebsite(isEdit ? `Edit product: ${name}` : `Add product: ${name}`);
+    }
+
+    async function handleRemoveProduct(id) {
+      if (state.products.length <= 1) { showToast("Keep at least 1 product on website"); return; }
+      const target = state.products.find(x => x.id === id);
+      if (!confirm(`Remove "${target?.name}" from your live website?`)) return;
+      state.products = state.products.filter(x => x.id !== id);
+      await publishChangesToLiveWebsite(`Remove product: ${target?.name || id}`);
+    }
+
+    async function handleStockChange(id, newVal) {
+      const item = state.products.find(x => x.id === id);
+      if (!item) return;
+      item.stock = Math.max(0, Number(newVal) || 0);
+      await publishChangesToLiveWebsite(`Update stock for ${item.name} -> ${item.stock}`);
+    }
+
+    async function handleSaveWebsiteSettings(e) {
+      e.preventDefault();
+      state.settings.brandName = document.getElementById("sBrand").value.trim() || "MAACHAMUNDCREATION";
+      state.settings.topBanner = document.getElementById("sBanner").value.trim();
+      state.settings.rackEyebrow = document.getElementById("sEyebrow").value.trim();
+      state.settings.rackHeading = document.getElementById("sHeading").value.trim();
+      state.settings.marqueeText = document.getElementById("sMarquee").value.trim();
+      state.settings.whatsappNumber = document.getElementById("sWhatsapp").value.trim().replace(/[^0-9]/g, "");
+      state.settings.upiId = document.getElementById("sUpi").value.trim();
+      state.settings.supportEmail = document.getElementById("sEmail").value.trim();
+      state.settings.singleItemShipping = Number(document.getElementById("sShip").value) || 0;
+      state.settings.freeShippingMinItems = Math.max(1, Number(document.getElementById("sFreeMin").value) || 2);
+      state.settings.deliveryDays = document.getElementById("sDays").value.trim();
+      state.settings.aboutText = document.getElementById("sAbout").value.trim();
+      const newPin = document.getElementById("sNewPin").value.trim();
+      if (newPin && newPin.length >= 4) localStorage.setItem("mcc_admin_pin", newPin);
+      await publishChangesToLiveWebsite("Update website settings via Admin Panel");
+    }
+
+    function saveGitHubToken(e) {
+      e.preventDefault();
+      state.ghToken = document.getElementById("ghTokenInput").value.trim();
+      localStorage.setItem("mcc_gh_token", state.ghToken);
+      showToast("GitHub Connected! Syncing live site...");
+      publishChangesToLiveWebsite("Initialize automatic live store sync");
+    }
+
+    function disconnectGitHub() {
+      state.ghToken = "";
+      localStorage.removeItem("mcc_gh_token");
+      showToast("Disconnected");
+      render();
+    }
+
+    function render() {
+      const root = document.getElementById("adminRoot");
+      const lockBtn = document.getElementById("lockBtn");
+      if (lockBtn) lockBtn.style.display = state.unlocked ? "inline-flex" : "none";
+
+      if (!state.unlocked) {
+        root.innerHTML = `
+          <div class="card" style="max-width:410px; margin:28px auto; text-align:center;">
+            <div class="eyebrow">Private Owner Dashboard</div>
+            <h2 style="font-size:30px; margin:4px 0 8px;">Admin Panel Login</h2>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Enter your 4-digit PIN to add/remove products, update stock, and edit your live website.<br/><span style="font-size:11.5px;">(Default PIN: <strong>1234</strong>)</span></p>
+            <form onsubmit="unlockPanel(event)">
+              <input type="password" inputmode="numeric" id="pinField" class="form-input" placeholder="••••" style="text-align:center; font-size:20px; letter-spacing:0.3em; margin-bottom:14px;" required />
+              <button type="submit" class="btn-primary">Unlock Admin Panel</button>
+            </form>
+          </div>
+        `;
+        return;
+      }
+
+      const editItem = state.editingId ? state.products.find(x => x.id === state.editingId) : null;
+
+      root.innerHTML = `
+        <div class="status-box ${state.ghToken ? 'connected' : ''}">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong>${state.ghToken ? '● Auto-Sync Active (maachamundcreation.github.io)' : '○ One-Time Auto-Sync Setup Required'}</strong>
+              <div style="font-size:12px; margin-top:2px;">${state.ghToken ? 'Every change you save here automatically updates your live website.' : 'Connect your free GitHub Token once so every save updates your live website automatically.'}</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              ${state.ghToken ? `<button class="btn-sm" onclick="syncFromLiveStore(false)">↻ Refresh</button>` : `<button class="btn-sm" onclick="state.tab='connect'; render();">Connect Now →</button>`}
+            </div>
+          </div>
+        </div>
+
+        ${state.savingLive ? `<div class="card" style="text-align:center; padding:24px;"><strong style="font-size:15px;">Pushing automatically to your live website...</strong><div style="font-size:12.5px; color:var(--muted); margin-top:4px;">Please wait 2–3 seconds</div></div>` : ''}
+
+        <div class="tabs">
+          <button class="tab-btn ${state.tab === 'products' ? 'active' : ''}" onclick="state.tab='products'; state.editingId=null; render();">Products &amp; Stocks (${state.products.length})</button>
+          <button class="tab-btn ${state.tab === 'add' ? 'active' : ''}" onclick="startAddProduct()">${editItem ? '✎ Edit Product' : '+ Add Product'}</button>
+          <button class="tab-btn ${state.tab === 'website' ? 'active' : ''}" onclick="state.tab='website'; render();">Edit Full Website</button>
+          <button class="tab-btn ${state.tab === 'connect' ? 'active' : ''}" onclick="state.tab='connect'; render();">${state.ghToken ? '✓ Auto-Sync' : '⚡ Connect Auto-Sync'}</button>
+        </div>
+
+        ${state.tab === 'products' ? `
+          <div>
+            ${state.products.map(p => {
+              const stk = Number(p.stock ?? 0);
+              const imgSrc = resolveAdminImgUrl(p.image);
+              const fb = makeAdminFallback(p.image);
+              return `
+                <div class="prod-row">
+                  <img class="prod-thumb" src="${imgSrc}" onerror="this.onerror=null;this.src='${fb}';" alt="${p.name}" />
+                  <div style="flex:1; min-width:0;">
+                    <div style="font-weight:700; font-size:14.5px; line-height:1.25;">${p.name}</div>
+                    <div style="font-size:12px; color:var(--muted); margin-top:2px;">₹${p.price} <span style="text-decoration:line-through;">₹${p.mrp}</span> • ${p.category === 'tops' ? 'Ladies Top' : 'Kurti'}</div>
+                    <div style="display:flex; align-items:center; gap:6px; margin-top:8px; flex-wrap:wrap;">
+                      <span style="font-size:12px; font-weight:600;">Stock:</span>
+                      <button class="btn-sm" onclick="handleStockChange('${p.id}', ${stk - 1})">−</button>
+                      <input type="number" min="0" value="${stk}" onchange="handleStockChange('${p.id}', this.value)" style="width:58px; padding:4px 6px; border:1px solid var(--border); border-radius:7px; text-align:center; font-weight:700; font-size:13px;" />
+                      <button class="btn-sm" onclick="handleStockChange('${p.id}', ${stk + 1})">+</button>
+                      <span class="stock-badge ${stk <= 0 ? 'out' : (stk <= 4 ? 'low' : '')}">${stk <= 0 ? 'Out of Stock' : stk + ' pcs'}</span>
+                    </div>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:6px; flex-shrink:0;">
+                    <button class="btn-sm" onclick="startEditProduct('${p.id}')">Edit</button>
+                    <button class="btn-sm danger" onclick="handleRemoveProduct('${p.id}')">Remove</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : ''}
+
+        ${state.tab === 'add' ? `
+          <div class="card">
+            <h2 style="font-size:26px; margin-bottom:14px;">${editItem ? 'Edit Product' : 'Add New Product to Live Website'}</h2>
+            <form onsubmit="handleSaveProduct(event)">
+              <div class="form-group">
+                <label>Select Product Photo from Phone (Auto Background Clean &amp; Upload)</label>
+                <input type="file" accept="image/*" class="form-input" onchange="handlePhoneImageSelect(this)" />
+                <div style="display:flex; align-items:center; gap:12px; margin-top:8px;">
+                  <img id="pImgPreview" class="prod-thumb" src="${state.pendingImagePreview || resolveAdminImgUrl(editItem ? editItem.image : 'silk_wine.png')}" onerror="this.onerror=null;this.src='${makeAdminFallback(editItem ? editItem.image : 'silk_wine.png')}';" />
+                  <div style="flex:1;">
+                    <label style="font-size:11px;">Image Filename in GitHub</label>
+                    <input required class="form-input" id="pImage" value="${editItem ? editItem.image : ''}" placeholder="Auto-filled when you pick photo" />
+                  </div>
+                </div>
+              </div>
+              <div class="form-group"><label>Product Name *</label><input required class="form-input" id="pName" value="${editItem ? editItem.name : ''}" placeholder="e.g. Maroon Cotton Kurti Set" /></div>
+              <div class="grid-2">
+                <div class="form-group"><label>Category *</label><select class="form-select" id="pCategory"><option value="kurtis" ${(!editItem || editItem.category === 'kurtis') ? 'selected' : ''}>Kurtis</option><option value="tops" ${(editItem && editItem.category === 'tops') ? 'selected' : ''}>Ladies Tops</option></select></div>
+                <div class="form-group"><label>Available Stock (Quantity) *</label><input required type="number" min="0" class="form-input" id="pStock" value="${editItem ? (editItem.stock ?? 10) : 10}" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group"><label>Selling Price (₹) *</label><input required type="number" min="1" class="form-input" id="pPrice" value="${editItem ? editItem.price : ''}" placeholder="e.g. 799" /></div>
+                <div class="form-group"><label>MRP / Original Price (₹) *</label><input required type="number" min="1" class="form-input" id="pMrp" value="${editItem ? editItem.mrp : ''}" placeholder="e.g. 1299" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group"><label>Fabric</label><input class="form-input" id="pFabric" value="${editItem ? editItem.fabric : ''}" placeholder="e.g. Pure Cotton / Mul Chanderi" /></div>
+                <div class="form-group"><label>Set Includes</label><input class="form-input" id="pIncludes" value="${editItem ? editItem.setIncludes : ''}" placeholder="e.g. Kurti + Palazzo + Dupatta" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group"><label>Sizes (comma separated)</label><input class="form-input" id="pSizes" value="${editItem ? editItem.sizes.join(', ') : 'S (36), M (38), L (40), XL (42), XXL (44)'}" /></div>
+                <div class="form-group"><label>Colours (comma separated)</label><input class="form-input" id="pColors" value="${editItem ? editItem.colors.join(', ') : 'As Shown'}" /></div>
+              </div>
+              <div class="form-group"><label>Description</label><textarea rows="3" class="form-textarea" id="pDesc" placeholder="Product details...">${editItem ? editItem.description : ''}</textarea></div>
+              <div style="display:flex; gap:10px;">
+                <button type="submit" class="btn-primary" ${state.savingLive ? 'disabled' : ''}>${editItem ? 'Save & Update Live Website' : 'Add & Save to Live Website'}</button>
+                ${editItem ? `<button type="button" class="btn-sm" onclick="state.editingId=null; state.tab='products'; render();">Cancel</button>` : ''}
+              </div>
+            </form>
+          </div>
+        ` : ''}
+
+        ${state.tab === 'website' ? `
+          <div class="card">
+            <h2 style="font-size:26px; margin-bottom:14px;">Edit Full Website Content &amp; Settings</h2>
+            <form onsubmit="handleSaveWebsiteSettings(event)">
+              <div class="form-group"><label>Brand Name</label><input required class="form-input" id="sBrand" value="${state.settings.brandName}" /></div>
+              <div class="form-group"><label>Top Offer Strip Banner</label><input class="form-input" id="sBanner" value="${state.settings.topBanner}" /></div>
+              <div class="grid-2">
+                <div class="form-group"><label>Rack Subtitle</label><input class="form-input" id="sEyebrow" value="${state.settings.rackEyebrow}" /></div>
+                <div class="form-group"><label>Rack Main Heading</label><input class="form-input" id="sHeading" value="${state.settings.rackHeading}" /></div>
+              </div>
+              <div class="form-group"><label>Scrolling Patti Text</label><input class="form-input" id="sMarquee" value="${state.settings.marqueeText}" /></div>
+              <div class="grid-2">
+                <div class="form-group"><label>WhatsApp Order Number (with 91)</label><input required class="form-input" id="sWhatsapp" value="${state.settings.whatsappNumber}" placeholder="919876543210" /></div>
+                <div class="form-group"><label>Prepaid UPI ID</label><input required class="form-input" id="sUpi" value="${state.settings.upiId}" placeholder="yourname@upi" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group"><label>Support Email</label><input class="form-input" id="sEmail" value="${state.settings.supportEmail}" /></div>
+                <div class="form-group"><label>Delivery Days</label><input class="form-input" id="sDays" value="${state.settings.deliveryDays}" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group"><label>Single Item Delivery Charge (₹)</label><input type="number" min="0" class="form-input" id="sShip" value="${state.settings.singleItemShipping}" /></div>
+                <div class="form-group"><label>Free Delivery Minimum Items</label><input type="number" min="1" class="form-input" id="sFreeMin" value="${state.settings.freeShippingMinItems}" /></div>
+              </div>
+              <div class="form-group"><label>About Us Story</label><textarea rows="3" class="form-textarea" id="sAbout">${state.settings.aboutText}</textarea></div>
+              <div class="form-group"><label>Change Admin PIN (Optional)</label><input type="password" inputmode="numeric" class="form-input" id="sNewPin" placeholder="Enter new 4-digit PIN" /></div>
+              <button type="submit" class="btn-primary" ${state.savingLive ? 'disabled' : ''}>Save &amp; Update Live Website</button>
+            </form>
+          </div>
+        ` : ''}
+
+        ${state.tab === 'connect' ? `
+          <div class="card">
+            <h2 style="font-size:26px; margin-bottom:8px;">Connect Automatic Live Sync</h2>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Paste your free GitHub Personal Access Token once below. After connecting it, every product you add, remove, stock change, or website edit will automatically update your live website without touching any code.</p>
+            <ol style="font-size:12.5px; color:var(--muted); padding-left:18px; margin-bottom:16px; line-height:1.8;">
+              <li>Open <strong>github.com/settings/tokens?type=beta</strong> in Chrome.</li>
+              <li>Tap <strong>Generate new token</strong> → Name it <code>MaachamundAdmin</code>.</li>
+              <li>Under <strong>Repository access</strong>, select <strong>Only select repositories</strong> → choose <code>Maachamundcreation.github.io</code>.</li>
+              <li>Under <strong>Repository permissions → Contents</strong>, select <strong>Read and write</strong>.</li>
+              <li>Tap <strong>Generate token</strong>, copy the token, and paste it below:</li>
+            </ol>
+            <form onsubmit="saveGitHubToken(event)">
+              <div class="form-group"><label>GitHub Personal Access Token *</label><input required type="password" class="form-input" id="ghTokenInput" value="${state.ghToken}" placeholder="github_pat_..." /></div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn-primary" style="flex:1;">Save &amp; Connect Auto-Sync</button>
+                ${state.ghToken ? `<button type="button" class="btn-sm danger" onclick="disconnectGitHub()">Disconnect</button>` : ''}
+              </div>
+            </form>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    render();
+    if (state.unlocked) syncFromLiveStore(true);
+  </script>
+</body>
+</html>
