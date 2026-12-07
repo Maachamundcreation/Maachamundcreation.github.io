@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:20:29.129Z",
+  "updatedAt": "2026-12-07T19:25:49.294Z",
   "config": {
     "brandName": "MAACHAMUNDCREATION",
     "topBanner": "Buy Any 2 Kurtis & Get FREE Delivery • Prepaid UPI Only",
@@ -23,7 +23,7 @@
       "price": 899,
       "mrp": 1399,
       "stock": 15,
-      "image": "silk_wine.jpg",
+      "image": "images/charvi-wine-set-mxdnulga.jpg",
       "fabric": "Premium Mul Chanderi",
       "setIncludes": "Embroidered Kurti + Palazzo Pant + Sheer Buti Dupatta",
       "sizes": [
@@ -41,7 +41,8 @@
         "Blue",
         "Olive"
       ],
-      "description": "Rich wine Mul Chanderi straight kurti adorned with a U-shaped zari & thread neckline placket, embroidered cuffs, and vertical floral vine work along the hem. Paired with matching wide-leg palazzo pants and a gold-buti sheer dupatta."
+      "description": "Rich wine Mul Chanderi straight kurti adorned with a U-shaped zari & thread neckline placket, embroidered cuffs, and vertical floral vine work along the hem. Paired with matching wide-leg palazzo pants and a gold-buti sheer dupatta.",
+      "featured": true
     },
     {
       "id": "panihari-teal-set",
