@@ -335,10 +335,26 @@
       pendingImagePreview: "",
       savingLive: false,
       loading: false,
-      loaded: false
+      loaded: false,
+      pinHash: ""
     };
 
-    function getAdminPin() { return localStorage.getItem("mcc_admin_pin") || "1234"; }
+    async function sha256Hex(str) {
+      try {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("mcc-pin:" + str));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      } catch (e) { return "plain:" + str; }
+    }
+    // PIN ab live store-data.json ma (hash) save thay che, etle badha device ma same PIN chalse
+    let pinPreload = null;
+    function preloadPinHash() {
+      pinPreload = fetch(DATA_FILE + "?t=" + Date.now(), { cache: "no-store" })
+        .then(r => r.ok ? r.json() : null)
+        .then(d => { if (d && d.config && d.config.adminPinHash) { state.pinHash = d.config.adminPinHash; state.settings.adminPinHash = d.config.adminPinHash; } })
+        .catch(() => {})
+        .then(() => { if (!state.unlocked) render(); });
+      return pinPreload;
+    }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -396,7 +412,8 @@
           singleItemShipping: Number(state.settings.singleItemShipping),
           freeShippingMinItems: Number(state.settings.freeShippingMinItems),
           deliveryDays: state.settings.deliveryDays,
-          aboutText: state.settings.aboutText
+          aboutText: state.settings.aboutText,
+          adminPinHash: state.settings.adminPinHash || state.pinHash || ""
         },
         products: state.products
       };
@@ -491,7 +508,7 @@
           if (res.ok) data = await res.json();
         }
         if (data) {
-          if (data.config) state.settings = { ...DEFAULT_SETTINGS, ...state.settings, ...data.config };
+          if (data.config) { state.settings = { ...DEFAULT_SETTINGS, ...state.settings, ...data.config }; if (data.config.adminPinHash) state.pinHash = data.config.adminPinHash; }
           if (Array.isArray(data.products)) state.products = data.products;
           state.loaded = true;
           if (!silent) showToast("Live store thi load thayu ✅");
@@ -531,14 +548,30 @@
       reader.readAsDataURL(file);
     }
 
-    function unlockPanel(e) {
+    async function unlockPanel(e) {
       e.preventDefault();
-      if ((document.getElementById("pinField")?.value || "").trim() === getAdminPin()) {
+      const entered = (document.getElementById("pinField")?.value || "").trim();
+      if (pinPreload) await pinPreload;
+      let ok = false;
+      if (state.pinHash) {
+        ok = (await sha256Hex(entered)) === state.pinHash;
+      } else {
+        const localPin = localStorage.getItem("mcc_admin_pin") || "1234";
+        ok = entered === localPin;
+        if (ok && localStorage.getItem("mcc_admin_pin")) {
+          // junu PIN (fakt aa phone ma hatu) live store ma move karo
+          state.pinHash = await sha256Hex(localPin);
+          state.settings.adminPinHash = state.pinHash;
+          state.migratePin = true;
+        }
+      }
+      if (ok) {
         state.unlocked = true;
         sessionStorage.setItem("mcc_separate_admin_ok", "1");
-        syncFromLiveStore(true);
+        await syncFromLiveStore(true);
+        if (state.migratePin && state.token) { state.migratePin = false; publishChangesToLiveWebsite("Admin PIN synced for all devices"); }
         render();
-      } else showToast("Wrong PIN (Default is 1234)");
+      } else showToast(state.pinHash ? "Wrong PIN" : "Wrong PIN (Default is 1234)");
     }
 
     function lockPanel() {
@@ -574,14 +607,15 @@
       const sizes = document.getElementById("pSizes").value.split(",").map(s => s.trim()).filter(Boolean);
       const colors = document.getElementById("pColors").value.split(",").map(c => c.trim()).filter(Boolean);
       const description = document.getElementById("pDesc").value.trim();
+      const featured = Boolean(document.getElementById("pFeatured")?.checked);
 
       const isEdit = Boolean(state.editingId);
       if (isEdit) {
         const idx = state.products.findIndex(x => x.id === state.editingId);
-        if (idx !== -1) state.products[idx] = { ...state.products[idx], name, category, price, mrp, stock, fabric, setIncludes, image, sizes: sizes.length ? sizes : ["M (38)", "L (40)", "XL (42)"], colors: colors.length ? colors : ["As Shown"], description };
+        if (idx !== -1) state.products[idx] = { ...state.products[idx], name, category, featured, price, mrp, stock, fabric, setIncludes, image, sizes: sizes.length ? sizes : ["M (38)", "L (40)", "XL (42)"], colors: colors.length ? colors : ["As Shown"], description };
       } else {
         const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Math.floor(100 + Math.random() * 900);
-        state.products.push({ id: slug, name, shortName: name.split(" ").slice(0, 3).join(" "), category, price, mrp, stock, image, fabric, setIncludes, sizes: sizes.length ? sizes : ["S (36)", "M (38)", "L (40)", "XL (42)", "XXL (44)"], colors: colors.length ? colors : ["As Shown"], description });
+        state.products.push({ id: slug, name, shortName: name.split(" ").slice(0, 3).join(" "), category, featured, price, mrp, stock, image, fabric, setIncludes, sizes: sizes.length ? sizes : ["S (36)", "M (38)", "L (40)", "XL (42)", "XXL (44)"], colors: colors.length ? colors : ["As Shown"], description });
       }
 
       state.editingId = null;
@@ -595,6 +629,13 @@
       if (!target) return;
       state.products = state.products.filter(x => x.id !== id);
       await publishChangesToLiveWebsite(`Removed: ${target.name}`);
+    }
+
+    async function handleToggleFeatured(id) {
+      const item = state.products.find(x => x.id === id);
+      if (!item) return;
+      item.featured = item.featured === false ? true : false;
+      await publishChangesToLiveWebsite(`Home rack ${item.featured ? "ON" : "OFF"}: ${item.name}`);
     }
 
     async function handleStockChange(id, newVal) {
@@ -619,7 +660,12 @@
       state.settings.deliveryDays = document.getElementById("sDays").value.trim();
       state.settings.aboutText = document.getElementById("sAbout").value.trim();
       const newPin = document.getElementById("sNewPin").value.trim();
-      if (newPin && newPin.length >= 4) localStorage.setItem("mcc_admin_pin", newPin);
+      if (newPin) {
+        if (newPin.length < 4) { showToast("PIN ochama ochi 4 akda no rakho"); return; }
+        state.pinHash = await sha256Hex(newPin);
+        state.settings.adminPinHash = state.pinHash;
+        localStorage.removeItem("mcc_admin_pin");
+      }
       await publishChangesToLiveWebsite("Website settings updated");
     }
 
@@ -657,7 +703,7 @@
           <div class="card" style="max-width:410px; margin:28px auto; text-align:center;">
             <div class="eyebrow">Private Owner Dashboard</div>
             <h2 style="font-size:30px; margin:4px 0 8px;">Admin Panel Login</h2>
-            <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Enter your 4-digit PIN to add/remove products, update stock, and edit your live website.<br/><span style="font-size:11.5px;">(Default PIN: <strong>1234</strong>)</span></p>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Enter your 4-digit PIN to add/remove products, update stock, and edit your live website.${state.pinHash ? '' : '<br/><span style="font-size:11.5px;">(Default PIN: <strong>1234</strong>)</span>'}</p>
             <form onsubmit="unlockPanel(event)">
               <input type="password" inputmode="numeric" id="pinField" class="form-input" placeholder="••••" style="text-align:center; font-size:20px; letter-spacing:0.3em; margin-bottom:14px;" required />
               <button type="submit" class="btn-primary">Unlock Admin Panel</button>
@@ -702,6 +748,7 @@
                   <div style="flex:1; min-width:0;">
                     <div style="font-weight:700; font-size:14.5px; line-height:1.25;">${p.name}</div>
                     <div style="font-size:12px; color:var(--muted); margin-top:2px;">₹${p.price} <span style="text-decoration:line-through;">₹${p.mrp}</span> • ${p.category === 'tops' ? 'Ladies Top' : 'Kurti'}</div>
+                    <label style="display:flex; align-items:center; gap:6px; margin-top:6px; font-size:12px; font-weight:600; cursor:pointer;"><input type="checkbox" ${p.featured === false ? '' : 'checked'} onchange="handleToggleFeatured('${p.id}')" /> 🏠 Home page rack ma batavo</label>
                     <div style="display:flex; align-items:center; gap:6px; margin-top:8px; flex-wrap:wrap;">
                       <span style="font-size:12px; font-weight:600;">Stock:</span>
                       <button class="btn-sm" onclick="handleStockChange('${p.id}', ${stk - 1})">−</button>
@@ -738,6 +785,7 @@
               <div class="form-group"><label>Product Name *</label><input required class="form-input" id="pName" value="${editItem ? editItem.name : ''}" placeholder="e.g. Maroon Cotton Kurti Set" /></div>
               <div class="grid-2">
                 <div class="form-group"><label>Category *</label><select class="form-select" id="pCategory"><option value="kurtis" ${(!editItem || editItem.category === 'kurtis') ? 'selected' : ''}>Kurtis</option><option value="tops" ${(editItem && editItem.category === 'tops') ? 'selected' : ''}>Ladies Tops</option></select></div>
+                <div class="form-group"><label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" id="pFeatured" ${(editItem && editItem.featured !== false) ? 'checked' : ''} /> 🏠 Home page na scrolling rack ma batavo</label></div>
                 <div class="form-group"><label>Available Stock (Quantity) *</label><input required type="number" min="0" class="form-input" id="pStock" value="${editItem ? (editItem.stock ?? 10) : 10}" /></div>
               </div>
               <div class="grid-2">
@@ -820,6 +868,7 @@
     }
 
     render();
+    preloadPinHash();
     if (state.unlocked) syncFromLiveStore(true);
   </script>
 </body>
