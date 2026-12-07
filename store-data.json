@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:16:15.475Z",
+  "updatedAt": "2026-12-07T15:16:19.684Z",
   "config": {
     "brandName": "MAACHAMUNDCREATION",
     "topBanner": "Buy Any 2 Kurtis & Get FREE Delivery • Prepaid UPI Only",
@@ -128,7 +128,8 @@
       "colors": [
         "As Shown"
       ],
-      "description": ""
+      "description": "",
+      "featured": false
     }
   ]
 }
