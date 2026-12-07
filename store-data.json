@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T14:51:43.799Z",
+  "updatedAt": "2026-12-07T15:16:15.475Z",
   "config": {
     "brandName": "MAACHAMUNDCREATION",
     "topBanner": "Buy Any 2 Kurtis & Get FREE Delivery • Prepaid UPI Only",
@@ -12,7 +12,8 @@
     "singleItemShipping": 60,
     "freeShippingMinItems": 2,
     "deliveryDays": "4–7 Business Days",
-    "aboutText": "Maachamundcreation is dedicated to bringing comfortable, graceful, and thoughtfully detailed Indian ethnic wear directly to your wardrobe. From breathable Mul Chanderi festive sets to everyday Bamboo Cotton and pure cotton kurtis, every piece is handpicked for fabric softness, clean embroidery, and flattering fits across sizes S to XXL."
+    "aboutText": "Maachamundcreation is dedicated to bringing comfortable, graceful, and thoughtfully detailed Indian ethnic wear directly to your wardrobe. From breathable Mul Chanderi festive sets to everyday Bamboo Cotton and pure cotton kurtis, every piece is handpicked for fabric softness, clean embroidery, and flattering fits across sizes S to XXL.",
+    "adminPinHash": "04beba55301be66c708c12706838fab5e909c1fc33ee20b8a57ab5ca06948011"
   },
   "products": [
     {
