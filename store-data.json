@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:16:19.684Z",
+  "updatedAt": "2026-12-07T15:17:51.614Z",
   "config": {
     "brandName": "MAACHAMUNDCREATION",
     "topBanner": "Buy Any 2 Kurtis & Get FREE Delivery • Prepaid UPI Only",
@@ -106,30 +106,6 @@
         "Warm Rust Terracotta"
       ],
       "description": "Warm terracotta rust Bamboo Cotton 3-piece kurti set detailed with an ornate ivory-gold lotus motif on the scoop-neck yoke, tailored straight pants, and a bold geometric ikat-inspired printed dupatta."
-    },
-    {
-      "id": "printed-short-kurti-736",
-      "name": "Printed short kurti",
-      "shortName": "Printed short kurti",
-      "category": "kurtis",
-      "price": 236,
-      "mrp": 599,
-      "stock": 10,
-      "image": "images/printed-short-kurti-736-mxde232z.jpg",
-      "fabric": "Pure cotton",
-      "setIncludes": "Only kurti",
-      "sizes": [
-        "S (36)",
-        "M (38)",
-        "L (40)",
-        "XL (42)",
-        "XXL (44)"
-      ],
-      "colors": [
-        "As Shown"
-      ],
-      "description": "",
-      "featured": false
     }
   ]
 }
