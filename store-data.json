@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T16:30:32.152Z",
+  "updatedAt": "2026-12-11T16:33:17.815Z",
   "config": {
     "brandName": "MAACHAMUNDCREATION07",
     "topBanner": "Buy Any 2 Kurtis & Get FREE Delivery • Prepaid UPI Only",
@@ -125,6 +125,30 @@
       "image": "images/3-pice-831-mxdnxr0w.jpg",
       "fabric": "Pure cotton",
       "setIncludes": "Yoke Embroidered Kurti (With Pocket) + Straight Pant + Printed Dupatta",
+      "sizes": [
+        "S (36)",
+        "M (38)",
+        "L (40)",
+        "XL (42)",
+        "XXL (44)"
+      ],
+      "colors": [
+        "As Shown"
+      ],
+      "description": ""
+    },
+    {
+      "id": "test-879",
+      "name": "Test",
+      "shortName": "Test",
+      "category": "tops",
+      "featured": true,
+      "price": 258,
+      "mrp": 369,
+      "stock": 10,
+      "image": "images/test-879-mxj7ftg4.png",
+      "fabric": "Premium Mul Chanderi",
+      "setIncludes": "Test",
       "sizes": [
         "S (36)",
         "M (38)",
